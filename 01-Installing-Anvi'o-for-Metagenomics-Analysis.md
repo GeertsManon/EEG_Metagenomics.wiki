@@ -124,7 +124,7 @@ Workflow configurations ......................: 4
 
 ---
 
-## Troubleshooting
+### Troubleshooting
 
 **Problem:** `conda: command not found`
 
@@ -153,14 +153,3 @@ If you've tried the solutions above and are still experiencing problems, please 
 Please include:
 - The exact error message you're seeing
 - Which step you're stuck on
-
----
-
-## Next Steps
-
-Once installed, you're ready to work with metagenomic data! In the practical session, we'll use Anvi'o to:
-1. Visualize assembled contigs
-2. Manually bin contigs into genomes
-3. Assess genome quality
-
-🎓 See you in class!
