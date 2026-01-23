@@ -156,7 +156,7 @@ As you can see, Anvi'o is giving some warnings, but if you see this, you're all 
 > **Question:**  What is the total length (in base pairs) of all contigs combined?
 ---
 
-## Small recap
+# Small recap
 
 Here's how your data was created (don't worry, this was done for you!):
 ```
