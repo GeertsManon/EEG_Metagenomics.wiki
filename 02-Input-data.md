@@ -91,7 +91,7 @@ Key columns:
 
 **File name**: `contigs.db`
 
-The `contigs.db` is a SQLite database created by Anvi'o to organize all analysis results in a structured, queryable format. Currently, it includes the contigs from `contigs.fasta`, including gene predictions or **gene calls**, and coverage data from `readDepthPerContig.txt`. During this session, we'll incorporate additional information, taxonomic annotations, and manual binning decisions.
+The `contigs.db` is a SQLite database created by Anvi'o to organize all analysis results in a structured, queryable format. Currently, it includes the contigs from `contigs.fasta` along with gene predictions or **gene calls**. During this session, we'll incorporate additional information, taxonomic annotations, and manual binning decisions.
 
 You can explore it by typing `anvi-db-info contigs.db`:
 
@@ -152,8 +152,7 @@ AVAILABLE HMM SOURCES
 * This contigs db does not have HMMs :/   
 ```
 
-As you can see, Anvi'o is giving some warnings, but if you see this, you're all set! 
-> **Question:**  What is the total length (in base pairs) of all contigs combined?
+> **Question:**  What is the total length (in bp) of all contigs combined?
 ---
 
 # Small recap
