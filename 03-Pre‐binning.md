@@ -39,6 +39,45 @@ anvi-display-contigs-stats contigs.db
 >
 >   D) What is the estimated number of genomes per domain in this dataset? 
 
+# Creating the Profile Database
+
+Now we need to process the read mapping information and create a **profile database**. While the contigs database stores information about the sequences themselves (contigs, genes, annotations), the profile database stores information about the **sample** - specifically, how the sequencing reads from this sample cover those contigs.
+
+### The `anvi-profile` Command
+```bash
+anvi-profile \
+    -i mappedReadsToContigs.bam \
+    -c contigs.db \
+    -o PROFILE \
+    --num-threads 7 \
+    -S DRC_Cave \
+    --min-contig-length 150 \
+    --cluster-contigs
+```
+
+**What this does:**
+
+- `-i mappedReadsToContigs.bam`: Input BAM file containing read alignments
+- `-c contigs.db`: Links to your contigs database (so it knows which contigs these reads map to)
+- `-o PROFILE`: Output directory where the profile database will be saved
+- `--num-threads 7`: Use 7 CPU cores for faster processing
+- `-S DRC_Cave`: Sample name (this will appear in the interface)
+- `--min-contig-length 150`: Ignore very short contigs (< 150 bp) that are unreliable for binning
+- `--cluster-contigs`: Automatically perform an initial hierarchical clustering of contigs based on their sequence composition and coverage
+
+**What gets calculated:**
+
+The profiling step processes your BAM file and calculates:
+- **Coverage values** for each contig (average depth, variability)
+- **Detection statistics** (what percentage of each contig is covered by reads)
+- **Single-nucleotide variants (SNVs)** if present
+- **Hierarchical clustering** of contigs (groups similar contigs together as a starting point)
+
+**Why we need this:**
+
+The profile database is essential for the interactive interface. It provides the coverage data that, combined with sequence composition, allows us to visually identify which contigs belong together. Without profiling, we'd have sequences but no information about their abundance in the sample.
+
+**Note:** This step can take several minutes depending on the size of your BAM file and the number of contigs.
 
 # Gene annotation
 
