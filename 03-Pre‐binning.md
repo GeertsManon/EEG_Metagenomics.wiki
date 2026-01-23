@@ -41,9 +41,8 @@ anvi-display-contigs-stats contigs.db
 
 # Creating the Profile Database
 
-Now we need to process the read mapping information and create a **profile database**. While the contigs database stores information about the sequences themselves (contigs, genes, annotations), the profile database stores information about the **sample** - specifically, how the sequencing reads from this sample cover those contigs.
+Now we need to process the read mapping information and create a **profile database** using `anvi-profile`. While the contigs database stores information about the sequences themselves (contigs, genes, annotations), the profile database stores information about the sample - specifically, how the sequencing reads from this sample cover those contigs. The profile database is essential for the interactive interface. It provides the coverage data that, combined with sequence composition, allows us to visually identify which contigs belong together. Without profiling, we'd have sequences but no information about their abundance in the sample.
 
-### The `anvi-profile` Command
 ```bash
 anvi-profile \
     -i mappedReadsToContigs.bam \
@@ -60,7 +59,6 @@ anvi-profile \
 - `-i mappedReadsToContigs.bam`: Input BAM file containing read alignments
 - `-c contigs.db`: Links to your contigs database (so it knows which contigs these reads map to)
 - `-o PROFILE`: Output directory where the profile database will be saved
-- `--num-threads 7`: Use 7 CPU cores for faster processing
 - `-S DRC_Cave`: Sample name (this will appear in the interface)
 - `--min-contig-length 150`: Ignore very short contigs (< 150 bp) that are unreliable for binning
 - `--cluster-contigs`: Automatically perform an initial hierarchical clustering of contigs based on their sequence composition and coverage
@@ -73,12 +71,14 @@ The profiling step processes your BAM file and calculates:
 - **Single-nucleotide variants (SNVs)** if present
 - **Hierarchical clustering** of contigs (groups similar contigs together as a starting point)
 
-**Why we need this:**
-
-The profile database is essential for the interactive interface. It provides the coverage data that, combined with sequence composition, allows us to visually identify which contigs belong together. Without profiling, we'd have sequences but no information about their abundance in the sample.
-
-**Note:** This step can take several minutes depending on the size of your BAM file and the number of contigs.
-
 # Gene annotation
 
 While `anvi-run-hmms` simply *identifies* which SCGs are present in your contigs, `anvi-estimate-scg-taxonomy` takes it a step further by using those identified SCGs to *predict taxonomy*. It compares the SCG sequences in your data against a reference database of known organisms to estimate what taxonomic groups (domain, phylum, class, genus, species) your contigs belong to. Think of it this way: `anvi-run-hmms` tells you "here are the marker genes," while `anvi-estimate-scg-taxonomy` tells you "based on those marker genes, this looks like it belongs to *Pseudomonas*." The `--update-profile-db-with-taxonomy` flag stores these taxonomic predictions in your profile database so you can visualize them in the interactive interface.
+
+```
+anvi-estimate-scg-taxonomy -c contigs.db \
+                           -p PROFILE/PROFILE.db \
+                           --metagenome-mode \
+                           --compute-scg-coverages \
+                           --update-profile-db-with-taxonomy
+```
