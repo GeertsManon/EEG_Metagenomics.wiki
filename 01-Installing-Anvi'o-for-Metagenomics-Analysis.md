@@ -12,7 +12,7 @@ For more detailed information or troubleshooting, please consult these official 
 # What you'll install
 
 ## Conda
-**Conda** is a package manager that helps you install and manage software environments. Think of it as an app store for scientific software. It keeps different tools organized and prevents conflicts between software versions.
+**Conda** is a package manager that helps you install and manage software environments. Think of it as an app store for scientific software. It keeps different tools organized and prevents conflicts between software versions. We will need this in order to download Anvi'o. 
 
 📚 [Conda Documentation](https://docs.conda.io/projects/conda/en/latest/)
 
