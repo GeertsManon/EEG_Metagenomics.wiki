@@ -92,6 +92,7 @@ pip install $VSC_DATA/anvio-9.tar.gz
 
 # Install required dependencies
 conda install -y -c conda-forge -c bioconda python=3.10 hmmer prodigal
+conda install -c conda-forge nodejs
 ```
 
 ### Step 7: Verify Installation
