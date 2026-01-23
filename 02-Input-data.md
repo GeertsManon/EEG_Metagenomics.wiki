@@ -4,7 +4,7 @@ You'll be working with real cave microbiome data from the Democratic Republic of
 
 ---
 
-### 1. Assembly
+# 1. Assembly
 
 **File name**: `contigs.fasta`
 
@@ -26,7 +26,9 @@ GCGAAGGCAAGCCAGAGATCAGCGGCAGGACGACGGCGCAAACTTGATCGGCGCTGCG...
 > ```
 > Look for the option that prints only a count of matching lines.
 
-### 2. Mapping Results: 
+---
+
+# 2. Mapping
 
 **File name**: `mappedReadsToContigs.bam`
 
@@ -47,7 +49,9 @@ LH00478:262:22JHYLLT4:6:2418:9084:9923    1:N:0:TACACCAT+CAACGACT  163  bin.108_
 LH00478:262:22JHYLLT4:6:1209:9084:2583    1:N:0:TACACCAT+CAACGACT  153  bin.108_NODE_491_length_25924_cov_5.761993  86  45  151=       =                                           86    0     GCCGCGCTCCACGTCGGGTTGAGGTGGATCGAGATCGAGCCCGTGGTGCCGATGGCGTCTTTGGACGACACGTGAATGCTGCCTGTCGTCTCCACAGAGCCCGTCGAAATGTACTTGGTCGATGCAATGACGATGCCCGAGATGCTCGTGC  IIIII9IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII9IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII-IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII  NM:i:0  AM:i:0
 ```
 
-### 3. Coverage Information
+---
+
+# 3. Read depth
 
 **File name**: `readDepthPerContig.txt`
 
@@ -81,34 +85,78 @@ Key columns:
 > **💡 Tip:** Use `grep` to search for this specific contig in the `readDepthPerContig.txt` file. 
 >
 
-### 4. Anvi'o Database:
+---
+
+# 4. Anvi'o Database:
 
 **File name**: `contigs.db`
 
-The `contigs.db` is a SQLite database created by Anvi'o to organize all analysis results in a structured, queryable format. Currently, it includes the contigs from `contigs.fasta` and coverage data from `readDepthPerContig.txt`. During this session, we'll incorporate more information such as gene predictions, taxonomic annotations, and manual binning choices.
+The `contigs.db` is a SQLite database created by Anvi'o to organize all analysis results in a structured, queryable format. Currently, it includes the contigs from `contigs.fasta`, including gene predictions or **gene calls**, and coverage data from `readDepthPerContig.txt`. During this session, we'll incorporate additional information, taxonomic annotations, and manual binning decisions.
 
+You can explore it by typing `anvi-db-info contigs.db`:
 
+```
+DB Info (no touch)
+===============================================
+Database Path ................................: contigs.db                                                                                                                                                                                                             
+description ..................................: [Not found, but it's OK]                                                                                                                                                                                               
+db_type ......................................: contigs (variant: unknown)                                                                                                                                                                                             
+version ......................................: 24                                                                                                                                                                                                                     
 
+                                                                                                                                                                                                                                                                       
+DB Info (no touch also)
+===============================================
+project_name .................................: DRC_Cave                                                                                                                                                                                                               
+contigs_db_hash ..............................: hash430621b1                                                                                                                                                                                                           
+split_length .................................: 20000                                                                                                                                                                                                                  
+kmer_size ....................................: 4                                                                                                                                                                                                                      
+num_contigs ..................................: 8516                                                                                                                                                                                                                   
+total_length .................................: 29138064                                                                                                                                                                                                               
+num_splits ...................................: 8719                                                                                                                                                                                                                   
+gene_level_taxonomy_source ...................: None                                                                                                                                                                                                                   
+gene_function_sources ........................: None                                                                                                                                                                                                                   
+genes_are_called .............................: 1                                                                                                                                                                                                                      
+external_gene_calls ..........................: 0                                                                                                                                                                                                                      
+external_gene_amino_acid_seqs ................: 0                                                                                                                                                                                                                      
+skip_predict_frame ...........................: 0                                                                                                                                                                                                                      
+splits_consider_gene_calls ...................: 1                                                                                                                                                                                                                      
+scg_taxonomy_was_run .........................: 0                                                                                                                                                                                                                      
+scg_taxonomy_database_version ................: None                                                                                                                                                                                                                   
+trna_taxonomy_was_run ........................: 0                                                                                                                                                                                                                      
+trna_taxonomy_database_version ...............: None                                                                                                                                                                                                                   
+reaction_network_ko_annotations_hash .........: None                                                                                                                                                                                                                   
+reaction_network_kegg_database_release .......: None                                                                                                                                                                                                                   
+reaction_network_modelseed_database_sha ......: None                                                                                                                                                                                                                   
+reaction_network_consensus_threshold .........: None                                                                                                                                                                                                                   
+reaction_network_discard_ties ................: None                                                                                                                                                                                                                   
+creation_date ................................: 1769195481.38424                                                                                                                                                                                                       
+                                                                                                                                                                                                                                                                       
+* Please remember that it is never a good idea to change these values. But in some
+  cases it may be absolutely necessary to update something here, and a
+  programmer may ask you to run this program and do it. But even then, you
+  should be extremely careful.
+
+                                                                                                                                                                                                                                                                       
+AVAILABLE GENE CALLERS
+===============================================
+* 'pyrodigal-gv' (32,197 gene calls)                                                                                                                                                                                                                                   
+
+                                                                                                                                                                                                                                                                       
+AVAILABLE FUNCTIONAL ANNOTATION SOURCES
+===============================================
+* No functional annotations found in this contigs database :/                                                                                                                                                                                                          
+
+                                                                                                                                                                                                                                                                       
+AVAILABLE HMM SOURCES
+===============================================
+* This contigs db does not have HMMs :/   
+```
+
+As you can see, Anvi'o is giving some warnings, but if you see this, you're all set! 
+> **Question:**  What is the total length (in base pairs) of all contigs combined?
 ---
 
-## What Makes This Data Special?
-
-### 🌍 Geographic Novelty
-First molecular investigation of cave microbiomes in the Democratic Republic of Congo
-
-### 🔬 Taxonomic Novelty  
-These caves harbor novel microbial lineages that haven't been described before in scientific literature, including rare phyla like Margulisbacteria and Patescibacteria
-
-### 🧬 Methodological Rigor
-Created using state-of-the-art bioinformatics pipeline:
-- Quality filtering with fastp
-- Assembly with metaSPAdes
-- Read mapping with minimap2
-- Coverage calculation with samtools
-
----
-
-## Data Processing Pipeline
+## Small recap
 
 Here's how your data was created (don't worry, this was done for you!):
 ```
@@ -125,72 +173,3 @@ Coverage calculation
 YOUR STARTING POINT: Unbinned contigs ready for manual binning in Anvi'o!
 ```
 
----
-
-## Quick Data Exploration
-
-Once you're logged into the VSC and have your environment set up, you can explore the data:
-```bash
-# Navigate to the data directory
-cd /scratch/leuven/347/vsc34774/caves/2026_EEG/
-
-# List all files
-ls -lh
-
-# Count how many contigs you have
-grep -c "^>" contigs.fasta
-
-# Look at the first few contigs
-head -n 20 contigs.fasta
-
-# Look at coverage statistics
-head readDepthPerContig.txt | column -t
-
-# Peek at the BAM file (requires SAMtools)
-module load SAMtools libdeflate
-samtools view mappedReadsToContigs.bam | head
-```
-
----
-
-## Your Mission: Manual Binning
-
-**Remember:** The contigs in this dataset have **NOT been binned yet**!
-
-Your task during the practical will be to:
-
-1. **Visualize** all the unbinned contigs in Anvi'o's interactive interface
-2. **Explore** coverage patterns and sequence composition (GC content, tetranucleotide frequency)
-3. **Manually group** contigs that likely belong to the same genome into bins
-4. **Assess** the quality and completeness of your bins
-5. **Discover** which organisms are present in this cave ecosystem
-
-Think of it like solving a jigsaw puzzle—except the pieces are DNA sequences, and you're reconstructing microbial genomes from scratch! 🧩
-
-The contigs could belong to bacteria, archaea, or even multiple strains of the same species. Part of the challenge (and fun!) is figuring out which contigs belong together.
-
----
-
-## Questions to Think About
-
-As you work with this data, consider:
-
-- Why might some contigs have higher coverage than others?
-- What patterns in the data might indicate contigs belong to the same organism?
-- How many different organisms do you think are present in this sample?
-- How can you tell if a genome is nearly complete vs. very fragmented?
-- What makes a "high-quality" genome bin?
-
-We'll explore all of these during the practical session!
-
----
-
-## Need Help?
-
-If you have questions about the data or want to explore it before the practical:
-
-📧 **Manon Geerts:** [manon.geerts@kuleuven.be](mailto:manon.geerts@kuleuven.be)
-
----
-
-**Next:** Ready to visualize this data and start binning? Move on to the practical session guide! 🚀
