@@ -60,8 +60,7 @@ which conda
 # Check version
 conda --version
 ```
-> **📝 QUESTION**  
-> What version of Conda did you install?
+> ❓ **Question**: What version of Conda did you install?
 
 **Step 4**: Accept Conda Terms of Service (if needed)
 
