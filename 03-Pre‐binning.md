@@ -4,6 +4,8 @@ Before we begin grouping contigs into bins, it's helpful to examine what is alre
 
 At this stage, we have thousands of contigs that could belong to dozens of different organisms. Before using coverage patterns and sequence composition to group them (the actual binning process), we can use gene-based methods to gain initial insights.
 
+---
+
 # Gene detection
 
 **HMM (Hidden Markov Model)** sources are collections of statistical models that can recognize specific genes or protein families based on their sequence patterns. Gene detection using these models allows us to identify specific genes without knowing which organism they belong to. We'll use two particularly useful sets of genes:
@@ -39,6 +41,8 @@ anvi-display-contigs-stats contigs.db
 >
 >   D) What is the estimated number of genomes per domain in this dataset? 
 
+---
+
 # Creating the Profile Database
 
 Now we need to process the read mapping information and create a **profile database** using `anvi-profile`. While the contigs database stores information about the sequences themselves (contigs, genes, annotations), the profile database stores information about the sample - specifically, how the sequencing reads from this sample cover those contigs. The profile database is essential for the interactive interface. It provides the coverage data that, combined with sequence composition, allows us to visually identify which contigs belong together. Without profiling, we'd have sequences but no information about their abundance in the sample.
@@ -71,9 +75,20 @@ The profiling step processes your BAM file and calculates:
 - **Single-nucleotide variants (SNVs)** if present
 - **Hierarchical clustering** of contigs (groups similar contigs together as a starting point)
 
+Now run: 
+```
+anvi-db-info -p PROFILE/PROFILE.db
+```
+
+> **Questions**: 
+>
+>   A) How many contigs were dropped? 
+
+---
+
 # Gene annotation
 
-While `anvi-run-hmms` simply *identifies* which SCGs are present in your contigs, `anvi-estimate-scg-taxonomy` takes it a step further by using those identified SCGs to *predict taxonomy*. It compares the SCG sequences in your data against a reference database of known organisms to estimate what taxonomic groups (domain, phylum, class, genus, species) your contigs belong to. Think of it this way: `anvi-run-hmms` tells you "here are the marker genes," while `anvi-estimate-scg-taxonomy` tells you "based on those marker genes, this looks like it belongs to *Pseudomonas*." The `--update-profile-db-with-taxonomy` flag stores these taxonomic predictions in your profile database so you can visualize them in the interactive interface.
+While `anvi-run-hmms` simply *identifies* which SCGs are present in your contigs, `anvi-estimate-scg-taxonomy` takes it a step further by using those identified SCGs to *predict taxonomy*. It compares the SCG sequences in your data against a reference database of known organisms to estimate what taxonomic groups (domain, phylum, class, genus, species) your contigs belong to. Think of it this way: `anvi-run-hmms` tells you "here are the marker genes," while `anvi-estimate-scg-taxonomy` tells you "based on those marker genes, this looks like it belongs to *Pseudomonas*." 
 
 ```
 anvi-estimate-scg-taxonomy -c contigs.db \
@@ -82,3 +97,21 @@ anvi-estimate-scg-taxonomy -c contigs.db \
                            --compute-scg-coverages \
                            --update-profile-db-with-taxonomy
 ```
+
+**What this does:**
+
+- `-c contigs.db`: Your contigs database (contains the SCGs identified by `anvi-run-hmms`)
+- `-p PROFILE/PROFILE.db`: Your profile database (contains coverage information)
+- `--metagenome-mode`: Tells Anvi'o to expect multiple organisms in the sample (as opposed to a single isolate genome). This mode analyzes each contig independently rather than assuming everything belongs to one organism.
+- `--compute-scg-coverages`: Calculate the coverage of each SCG across the sample. This helps determine which taxonomic groups are more abundant - if certain SCGs have high coverage, that organism is likely more prevalent in your cave sample.
+- `--update-profile-db-with-taxonomy`: Store the taxonomic predictions directly in the profile database so they appear as a layer in the interactive interface. Without this flag, results would only be printed to the terminal or saved to a separate file.
+
+**What gets calculated:**
+
+This command:
+1. Takes the SCGs identified by HMMs
+2. Compares their sequences against a reference database of known organisms
+3. Assigns taxonomic classifications (domain → phylum → class → order → family → genus → species)
+4. Calculates how abundant each taxonomic group is based on SCG coverage
+5. Stores everything in your profile database for visualization
+
