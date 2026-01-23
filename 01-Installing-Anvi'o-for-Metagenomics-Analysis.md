@@ -124,7 +124,7 @@ Workflow configurations ......................: 4
 
 ---
 
-### Troubleshooting
+# Troubleshooting
 
 **Problem:** `conda: command not found`
 
