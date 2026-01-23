@@ -1,6 +1,4 @@
-# Setup Guide: Installing Anvi'o for Metagenomics Analysis
-
-## Introduction
+# Introduction
 
 This guide will walk you through installing Anvi'o on the VSC (Vlaams Supercomputer Centrum) infrastructure. These instructions are adapted from:
 
@@ -11,21 +9,21 @@ For more detailed information or troubleshooting, please consult these official 
 
 ---
 
-## What You'll Install
+# What You'll Install
 
-### Conda
+## Conda
 **Conda** is a package manager that helps you install and manage software environments. Think of it as an app store for scientific software. It keeps different tools organized and prevents conflicts between software versions.
 
 📚 [Conda Documentation](https://docs.conda.io/projects/conda/en/latest/)
 
-### Anvi'o
+## Anvi'o
 **Anvi'o** (Analysis and Visualization platform for 'omics data) is an interactive platform for genome binning and visualization. We'll use it to manually group assembled contigs into genome bins - essentially reconstructing individual genomes from mixed microbial communities.
 
 🌐 [Anvi'o Website](https://anvio.org/) | 📖 [Anvi'o Tutorials](https://anvio.org/learn/)
 
 ---
 
-## Installation Steps
+# Installation Steps
 
 ### Step 1: Install Miniconda
 
@@ -117,19 +115,6 @@ tRNA-seq database ............................: 2
 Genes database ...............................: 6                                                                                                                                                                     
 Auxiliary data storage .......................: 2                                                                                                                                                                     
 Workflow configurations ......................: 4                                                                                                                                                                     
-```
-
----
-
-## Quick Reference
-
-**To use Anvi'o in future sessions:**
-```bash
-# Activate environment
-conda activate anvio-9
-
-# Deactivate when done
-conda deactivate
 ```
 
 ---
