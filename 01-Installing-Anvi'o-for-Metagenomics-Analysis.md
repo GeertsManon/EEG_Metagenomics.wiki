@@ -1,0 +1,176 @@
+# Setup Guide: Installing Anvi'o for Metagenomics Analysis
+
+## Introduction
+
+This guide will walk you through installing Anvi'o on the VSC (Vlaams Supercomputer Centrum) infrastructure. These instructions are adapted from:
+
+- **VSC Documentation:** [Python Package Management with Conda](https://docs.vscentrum.be/compute/software/python_package_management.html#install-python-packages-using-conda)
+- **Anvi'o Official Installation Guide:** [Installing Anvi'o on Linux](https://anvio.org/install/linux/stable/)
+
+For more detailed information or troubleshooting, please consult these official sources.
+
+---
+
+## What You'll Install
+
+### Conda
+**Conda** is a package manager that helps you install and manage software environments. Think of it as an app store for scientific software. It keeps different tools organized and prevents conflicts between software versions.
+
+📚 [Conda Documentation](https://docs.conda.io/projects/conda/en/latest/)
+
+### Anvi'o
+**Anvi'o** (Analysis and Visualization platform for 'omics data) is an interactive platform for genome binning and visualization. We'll use it to manually group assembled contigs into genome bins - essentially reconstructing individual genomes from mixed microbial communities.
+
+🌐 [Anvi'o Website](https://anvio.org/) | 📖 [Anvi'o Tutorials](https://anvio.org/learn/)
+
+---
+
+## Installation Steps
+
+### Step 1: Install Miniconda
+
+Download and install Miniconda (a lightweight version of Conda):
+```bash
+# Download Miniconda installer
+wget https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh
+
+# Install to your data directory
+bash Miniconda3-latest-Linux-x86_64.sh -b -p $VSC_DATA/miniconda3
+```
+
+### Step 2: Configure Your Shell
+
+Add Conda to your PATH so you can use it from anywhere:
+```bash
+# Edit your bash configuration file
+nano ~/.bashrc
+
+# Add this line at the end:
+export PATH="${VSC_DATA}/miniconda3/bin:${PATH}"
+
+# Save and exit (Ctrl+X, then Y, then Enter)
+
+# Reload your configuration
+source ~/.bashrc
+```
+
+### Step 3: Verify Conda Installation
+```bash
+# Check Conda is accessible
+which conda
+
+# Check version
+conda --version
+```
+> **📝 QUESTION**  
+> What version of Conda did you install?
+
+### Step 4: Accept Conda Terms of Service (if needed)
+
+If you see an error about Terms of Service when creating environments, run:
+```bash
+conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/main
+conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r
+```
+
+### Step 5: Create Anvi'o Environment
+
+Create a dedicated environment for Anvi'o with Python 3.10:
+```bash
+conda create -y --name anvio-9 python=3.10
+```
+
+### Step 6: Activate Environment and Install Anvi'o
+```bash
+# Activate the new environment
+source activate anvio-9
+
+# Download Anvi'o v9
+curl -L https://github.com/merenlab/anvio/releases/download/v9/anvio-9.tar.gz \
+    --output $VSC_DATA/anvio-9.tar.gz
+
+# Install Anvi'o
+pip install $VSC_DATA/anvio-9.tar.gz
+
+# Install required dependencies
+conda install -y -c conda-forge -c bioconda python=3.10 hmmer prodigal
+```
+
+### Step 7: Verify Installation
+```bash
+# Check Anvi'o version
+anvi-interactive --version
+```
+
+You should see: 
+```
+Anvi'o .......................................: eunice (v9)                                                                                                                                                           
+Python .......................................: 3.10.19                                                                                                                                                               
+
+Profile database .............................: 40                                                                                                                                                                    
+Contigs database .............................: 24                                                                                                                                                                    
+Pan database .................................: 21                                                                                                                                                                    
+Genome data storage ..........................: 7                                                                                                                                                                     
+Structure database ...........................: 2                                                                                                                                                                     
+Metabolic modules database ...................: 4                                                                                                                                                                     
+tRNA-seq database ............................: 2                                                                                                                                                                     
+Genes database ...............................: 6                                                                                                                                                                     
+Auxiliary data storage .......................: 2                                                                                                                                                                     
+Workflow configurations ......................: 4                                                                                                                                                                     
+```
+
+---
+
+## Quick Reference
+
+**To use Anvi'o in future sessions:**
+```bash
+# Activate environment
+conda activate anvio-9
+
+# Deactivate when done
+conda deactivate
+```
+
+---
+
+## Troubleshooting
+
+**Problem:** `conda: command not found`
+
+**Solution:** Make sure you ran `source ~/.bashrc` or open a new terminal
+
+---
+
+**Problem:** Terms of Service error
+
+**Solution:** Run the `conda tos accept` commands from Step 4
+
+---
+
+**Problem:** Installation fails
+
+**Solution:** Check you have enough space in `$VSC_DATA`. You can do this by typing `myquota`.
+
+---
+
+**Still having issues?**
+
+If you've tried the solutions above and are still experiencing problems, please contact:
+
+📧 **Manon Geerts:** [manon.geerts@kuleuven.be](mailto:manon.geerts@kuleuven.be)
+
+Please include:
+- The exact error message you're seeing
+- Which step you're stuck on
+
+---
+
+## Next Steps
+
+Once installed, you're ready to work with metagenomic data! In the practical session, we'll use Anvi'o to:
+1. Visualize assembled contigs
+2. Manually bin contigs into genomes
+3. Assess genome quality
+
+🎓 See you in class!
