@@ -2,14 +2,14 @@
 
 This guide will walk you through installing Anvi'o on the VSC (Vlaams Supercomputer Centrum) infrastructure. These instructions are adapted from:
 
-- **VSC Documentation:** [Install Miniconda](https://docs.vscentrum.be/compute/software/python_package_management.html#install-miniconda)
-- **Anvi'o Official Installation Guide:** [Installing Anvi'o on Linux](https://anvio.org/install/linux/stable/)
+- **VSC documentation:** [Install Miniconda](https://docs.vscentrum.be/compute/software/python_package_management.html#install-miniconda)
+- **Anvi'o official installation guide:** [Installing Anvi'o on Linux](https://anvio.org/install/linux/stable/)
 
 For more detailed information or troubleshooting, please consult these official sources.
 
 ---
 
-# What You'll Install
+# What you'll install
 
 ## Conda
 **Conda** is a package manager that helps you install and manage software environments. Think of it as an app store for scientific software. It keeps different tools organized and prevents conflicts between software versions.
