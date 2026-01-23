@@ -25,7 +25,7 @@ For more detailed information or troubleshooting, please consult these official 
 
 # Installation Steps
 
-### Step 1: Install Miniconda
+**Step 1**: Install Miniconda
 
 Download and install Miniconda (a lightweight version of Conda):
 ```bash
@@ -36,7 +36,7 @@ wget https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh
 bash Miniconda3-latest-Linux-x86_64.sh -b -p $VSC_DATA/miniconda3
 ```
 
-### Step 2: Configure Your Shell
+**Step 2**: Configure Your Shell
 
 Add Conda to your PATH so you can use it from anywhere:
 ```bash
@@ -52,7 +52,7 @@ export PATH="${VSC_DATA}/miniconda3/bin:${PATH}"
 source ~/.bashrc
 ```
 
-### Step 3: Verify Conda Installation
+**Step 3**: Verify Conda Installation
 ```bash
 # Check Conda is accessible
 which conda
@@ -63,7 +63,7 @@ conda --version
 > **📝 QUESTION**  
 > What version of Conda did you install?
 
-### Step 4: Accept Conda Terms of Service (if needed)
+**Step 4**: Accept Conda Terms of Service (if needed)
 
 If you see an error about Terms of Service when creating environments, run:
 ```bash
@@ -71,14 +71,14 @@ conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/ma
 conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r
 ```
 
-### Step 5: Create Anvi'o Environment
+**Step 5**: Create Anvi'o Environment
 
 Create a dedicated environment for Anvi'o with Python 3.10:
 ```bash
 conda create -y --name anvio-9 python=3.10
 ```
 
-### Step 6: Activate Environment and Install Anvi'o
+**Step 6**: Activate Environment and Install Anvi'o
 ```bash
 # Activate the new environment
 source activate anvio-9
@@ -95,7 +95,11 @@ conda install -y -c conda-forge -c bioconda python=3.10 hmmer prodigal
 conda install -c conda-forge nodejs
 ```
 
-### Step 7: Verify Installation
+**Step 7**: Download databases
+
+
+
+**Step 8**: Verify Installation
 ```bash
 # Check Anvi'o version
 anvi-interactive --version
