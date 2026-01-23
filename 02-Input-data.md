@@ -16,7 +16,7 @@ You can explore the first lines by typing `head contigs.fasta`:
 GCGAAGGCAAGCCAGAGATCAGCGGCAGGACGACGGCGCAAACTTGATCGGCGCTGCG...
 ```
 
-> **Question:** How many contigs are in the `contigs.fasta` file?
+> ❓ **Question 1**: How many contigs are in the `contigs.fasta` file?
 > 
 > **💡 Tip:** Use `grep` to search for lines that start with `>` (the character that marks sequence headers in FASTA files). The pattern `^>` means "lines starting with >".
 > 
@@ -77,10 +77,8 @@ Key columns:
 - **Length**: Contig length in base pairs
 - **Covered_percent**: What percentage of the contig is covered by reads
 
-> **Question:** Look at the coverage information for contig `NODE_36948_length_1277_cov_4.228314`:
-> 
-> a) What is the average fold coverage (Avg_fold) for this contig?  
-> b) How many bases of this contig are covered by reads (Covered_bases)?
+> ❓ **Question 2**: Look at the coverage information for contig `NODE_36948_length_1277_cov_4.228314`. What is the average fold coverage (Avg_fold) for this contig?  
+> ❓ **Question 3**: How many bases of this contig are covered by reads (Covered_bases)?
 > 
 > **💡 Tip:** Use `grep` to search for this specific contig in the `readDepthPerContig.txt` file. 
 >
@@ -152,7 +150,7 @@ AVAILABLE HMM SOURCES
 * This contigs db does not have HMMs :/   
 ```
 
-> **Question:**  What is the total length (in bp) of all contigs combined?
+> ❓ **Question 4**:  What is the total length (in bp) of all contigs combined (i.e., the size of your metagenome)?
 ---
 
 # Small recap
