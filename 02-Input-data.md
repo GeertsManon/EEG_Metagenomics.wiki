@@ -22,9 +22,9 @@ GCGAAGGCAAGCCAGAGATCAGCGGCAGGACGACGGCGCAAACTTGATCGGCGCTGCGACGCAACTCCAATCCGCGGT..
 
 **File name**: `mappedReadsToContigs.bam`
 
-A **BAM (Binary Alignment Map)** file is a compressed binary format that stores alignment information - essentially a record of where each sequencing read maps to the assembled contigs. After assembly, we realign the original reads to the contigs to calculate sequencing depth. The BAM file logs each read's position, orientation, and alignment quality, with each line showing the read, its mapping site, and the mapping quality. This enables us to determine the number of reads supporting each base in the assembly. Using this data, we calculate the average read depth per contig, reflecting how many times a specific DNA segment has been sequenced.
+A **BAM (Binary Alignment Map)** file is a compressed binary format that stores alignment information - essentially a record of where each sequencing read maps to the assembled contigs. After assembly, we realign the original reads to the contigs to calculate **sequencing depth**. The BAM file logs each read's position, orientation, and alignment quality, with each line showing the read, its mapping site, and the mapping quality. This enables us to determine the number of reads supporting each base in the assembly. Using this data, we calculate the **average read depth** per contig, reflecting how many times a specific DNA segment has been sequenced.
 
-Don't try to open the BAM file, as you need specific tools to read it. If you're curious, this is what it looks like: 
+Don't try to open the BAM file; you need specialized tools to read it. If you're curious, this is what it looks like: 
 
 ```
 LH00478:262:22JHYLLT4:6:1202:33304:9012   1:N:0:TACACCAT+CAACGACT  145  c_000000000001  1   44  12=1X138=  c_000000000157  4817  0     GCGAAGGCAAGCTAGAGATCAGCGGCAGGACGACGGCGCAAACTTGATCGGCGCTGCGACGCAACTCCAATCCGCGGTGCCCGTGGCCGCGCTCCACGTCGGGTTGAGGTGGATCGAGATCGAGCCCGTGGTGCCGATGGCGTCTTTGGAC  IIIIIIIIIIII-IIIIIIIIIIIIIIIIIIIIII9IIIIIII9IIIII9IIIIIIIII9IIIII9IIIIIIIII9II9IIIIIIIII-IIIIII9I9IIIIIIIIIIIIIIIIIIII9IIIIIIII9IIII9I99I9III-99IIIIIII  NM:i:1  AM:i:44
@@ -45,7 +45,7 @@ LH00478:262:22JHYLLT4:6:1209:9084:2583    1:N:0:TACACCAT+CAACGACT  153  c_000000
 
 **File name**: `readDepthPerContig.txt`
 
-While the BAM file contains detailed position-by-position alignment information, a read depth statistics file provides summary metrics for each contig. Instead of storing millions of individual read alignments, it calculates useful statistics such as average **read depth**, the percentage of the contig covered by reads, and read depth variability. This makes it much easier to quickly assess the quality and reliability of each assembled contig.
+While the BAM file contains detailed position-by-position alignment information, a read depth statistics file provides summary metrics for each contig. Instead of storing millions of individual read alignments, it calculates useful statistics such as average read depth, the percentage of the contig covered by reads, and read depth variability. This makes it much easier to quickly assess the quality and reliability of each assembled contig.
 
 You can explore the first lines by typing `head readDepthPerContig.txt`:
 ```
@@ -62,12 +62,12 @@ c_000000000009  10.3193   16186   0.0000  99.4131          16091          562   
 ```
 
 Key columns:
-- **Avg_fold**: Average read depth of a certain contig (how many reads cover each base)
+- **Avg_fold**: Average read depth of a certain contig
 - **Length**: Contig length in base pairs
-- **Covered_percent**: What percentage of the contig is covered by reads. This is a useful metric. When the assembly is correct, the reads cover the entire contig. If a segment of the contig suddenly lacks mapped reads—reducing the `Covered percent`—that part is likely unreliable or an artificially assembled DNA sequence.
+- **Covered_percent**: What percentage of the contig is covered by reads. This is a useful metric. When the assembly is correct, the reads cover the entire contig. If a segment of the contig suddenly lacks mapped reads—reducing the `Covered_percent`—that part is likely unreliable or an artificially assembled DNA sequence.
 
-> ❓ **Question 1**: Look at the coverage information for contig `c_...` (look for 60). What is the average fold coverage (Avg_fold) for this contig?  
-> ❓ **Question 2**: How many bases of this contig are covered by reads (Covered_bases)?
+> ❓ **Question 1**: Look at the coverage information for contig `c_000000005985`. What is the average fold coverage (`Avg_fold`) for this contig?  
+> ❓ **Question 2**: How many bases of this contig are covered by reads (`Covered_bases`)?
 > 
 > **💡 Tip:** Use `grep` to search for this specific contig in the `readDepthPerContig.txt` file. 
 >
@@ -78,9 +78,9 @@ Key columns:
 
 **File name**: `contigs.db`
 
-The `contigs.db` is a SQLite database created by Anvi'o to organize all analysis results in a structured, queryable format. Currently, it includes the contigs from `contigs.fasta` along with gene predictions or **gene calls**. During this session, we'll incorporate additional information, taxonomic annotations, and manual binning decisions.
+The `contigs.db` is a SQLite database created by Anvi'o to organize all analysis results in a structured, queryable format. Currently, it includes the contigs from `contigs.fasta` along with gene predictions or **gene calls**. During this session, we'll incorporate additional layers of information, such as taxonomic annotations and manual binning decisions.
 
-You can explore it by typing `anvi-db-info contigs.db`:
+You can explore the **contigs database** by typing `anvi-db-info contigs.db`:
 
 ```
 DB Info (no touch)
@@ -93,8 +93,8 @@ version ......................................: 24
                                                                                                                                                                                                                                                                        
 DB Info (no touch also)
 ===============================================
-project_name .................................: DRC_Cave                                                                                                                                                                                                               
-contigs_db_hash ..............................: hash430621b1                                                                                                                                                                                                           
+project_name .................................: DRC_Cave_A                                                                                                                                                                                                             
+contigs_db_hash ..............................: hash1042bd48                                                                                                                                                                                                           
 split_length .................................: 20000                                                                                                                                                                                                                  
 kmer_size ....................................: 4                                                                                                                                                                                                                      
 num_contigs ..................................: 8516                                                                                                                                                                                                                   
@@ -116,7 +116,7 @@ reaction_network_kegg_database_release .......: None
 reaction_network_modelseed_database_sha ......: None                                                                                                                                                                                                                   
 reaction_network_consensus_threshold .........: None                                                                                                                                                                                                                   
 reaction_network_discard_ties ................: None                                                                                                                                                                                                                   
-creation_date ................................: 1769195481.38424                                                                                                                                                                                                       
+creation_date ................................: 1769435245.95836                                                                                                                                                                                                       
                                                                                                                                                                                                                                                                        
 * Please remember that it is never a good idea to change these values. But in some
   cases it may be absolutely necessary to update something here, and a
@@ -136,7 +136,7 @@ AVAILABLE FUNCTIONAL ANNOTATION SOURCES
                                                                                                                                                                                                                                                                        
 AVAILABLE HMM SOURCES
 ===============================================
-* This contigs db does not have HMMs :/   
+* This contigs db does not have HMMs :/ 
 ```
 
 > ❓ **Question 3**: How many contigs does this assembly contain?
