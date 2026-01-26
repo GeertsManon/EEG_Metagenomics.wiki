@@ -23,7 +23,7 @@ For more detailed information or troubleshooting, please consult these official 
 
 ---
 
-# Installation Steps
+# Installation steps
 
 **Step 1**: Install Miniconda
 
