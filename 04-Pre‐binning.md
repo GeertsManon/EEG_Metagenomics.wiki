@@ -63,7 +63,7 @@ anvi-profile \
 - `-i mappedReadsToContigs.bam`: Input BAM file containing read alignments
 - `-c contigs.db`: Links to your contigs database (so it knows which contigs these reads map to)
 - `-o PROFILE`: Output directory where the profile database will be saved
-- `-S DRC_Cave`: Sample name (this will appear in the interface)
+- `-S DRC_Cave_A`: Sample name (this will appear in the interface)
 - `--min-contig-length 150`: Ignore very short contigs (< 150 bp) that are unreliable for binning
 - `--cluster-contigs`: Automatically perform an initial hierarchical clustering of contigs based on their sequence composition and coverage
 
@@ -80,9 +80,7 @@ Now run:
 anvi-db-info -p PROFILE/PROFILE.db
 ```
 
-> **Questions**: 
->
->   A) How many contigs were dropped? 
+> **❓ Question 4:** How many contigs were dropped? 
 
 ---
 
