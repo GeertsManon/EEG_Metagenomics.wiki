@@ -101,6 +101,19 @@ module load DIAMOND
 anvi-setup-scg-taxonomy --scgs-taxonomy-data-dir $VSC_DATA --num-threads 7
 ```
 
+```
+WARNING
+===============================================
+Please remember that the data anvi'o uses for SCG taxonomy is a courtesy of The
+Genome Taxonomy Database (GTDB), an initiative to establish a standardised
+microbial taxonomy based on genome phylogeny, primarly funded by tax payers in
+Australia. Please don't forget to cite the original work, doi:10.1038/nbt.4229
+by Parks et al to explicitly mention the source of databases anvi'o relies upon
+to estimate genome level taxonomy. If you are not sure how it should look like
+in your methods sections, anvi'o developers will be happy to help you if you
+can't find any published example to get inspiration.
+```
+
 **Step 8**: Verify Installation
 ```bash
 # Check Anvi'o version
