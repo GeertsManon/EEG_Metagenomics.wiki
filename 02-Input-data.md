@@ -1,6 +1,6 @@
 # Introduction
 
-You'll be working with real cave microbiome data from the Democratic Republic of Congo, specifically from the metagenomic sequencing of the sample **DRC_cave**. When you begin the practical, you'll have access to several key files, prepared for you to complete today's session. Understanding your input data is essential for interpreting the results in Anvi'o, so let's explore these files first before diving into Anvi'o. 
+You'll be working with real cave microbiome data from the Democratic Republic of Congo, specifically the metagenomic sequencing of the **DRC_cave_A** sample. When you begin the practical, you'll have access to several key files, prepared for you to complete today's session. Understanding your input data is essential for interpreting the results in Anvi'o, so let's explore these files first before diving into Anvi'o. 
 
 ---
 
@@ -8,7 +8,7 @@ You'll be working with real cave microbiome data from the Democratic Republic of
 
 **File name**: `contigs.fasta`
 
-A **FASTA file** is a text format for storing DNA or protein sequences. In the context of assembly, it contains the reconstructed sequences (**contigs**) that the assembler created by piecing together overlapping reads. Each contig represents a continuous stretch of DNA sequence from the organisms in your sample. The file has a simple structure: header lines start with `>` and contain the sequence name, followed by lines of nucleotide sequence (A, T, G, C).
+A **FASTA file** is a text format for storing DNA or protein sequences. In the context of metagenome assembly, it contains the reconstructed sequences (**contigs**) that the assembler created by piecing together overlapping sequencing reads. Each contig represents a continuous stretch of DNA sequence from an organism in your sample. The file has a simple structure: header lines start with `>` and contain the sequence name, followed by lines of nucleotide sequence (A, T, G, C).
 
 You can explore the first lines by typing `head contigs.fasta`:
 ```
@@ -32,7 +32,7 @@ GCGAAGGCAAGCCAGAGATCAGCGGCAGGACGACGGCGCAAACTTGATCGGCGCTGCG...
 
 **File name**: `mappedReadsToContigs.bam`
 
-A **BAM (Binary Alignment Map)** file is a compressed binary format that stores alignment information - essentially a record of where each sequencing read maps to the assembled contigs. After assembly, we map the original reads back to the contigs to determine coverage depth at each position. The BAM file records the position, orientation, and quality of each read alignment, enabling us to count how many reads support each base in the assembly.
+A **BAM (Binary Alignment Map)** file is a compressed binary format that stores alignment information - essentially a record of where each sequencing read maps to the assembled contigs. After assembly, we map the original reads back to the contigs to determine the **sequencing depth**, also known as read depth or depth of coverage. The BAM file records the position, orientation, and quality of each read alignment, allowing us to count how many reads support each base in the assembly. This information is used to calculate the average read depth per contig, which indicates how many times a particular DNA sequence was sequenced.
 
 Don't try to open the BAM file, as you need specific tools to read it. If you're curious, this is what it looks like: 
 
@@ -55,7 +55,7 @@ LH00478:262:22JHYLLT4:6:1209:9084:2583    1:N:0:TACACCAT+CAACGACT  153  bin.108_
 
 **File name**: `readDepthPerContig.txt`
 
-While the BAM file contains detailed position-by-position alignment information, a coverage statistics file provides summary metrics for each contig. Instead of storing millions of individual read alignments, it calculates useful statistics such as average coverage depth, the percentage of the contig covered by reads, and coverage variability. This makes it much easier to quickly assess the quality and reliability of each assembled contig.
+While the BAM file contains detailed position-by-position alignment information, a coverage statistics file provides summary metrics for each contig. Instead of storing millions of individual read alignments, it calculates useful statistics such as average read depth, the percentage of the contig covered by reads, and read depth variability. This makes it much easier to quickly assess the quality and reliability of each assembled contig.
 
 You can explore the first lines by typing `head readDepthPerContig.txt`:
 ```
@@ -73,11 +73,11 @@ bin.108_NODE_971_length_16186_cov_5.473064  10.3193   16186   0.0000  99.4131   
 ```
 
 Key columns:
-- **Avg_fold**: Average coverage depth (how many reads cover each base)
+- **Avg_fold**: Average read depth of a certain contig (how many reads cover each base)
 - **Length**: Contig length in base pairs
-- **Covered_percent**: What percentage of the contig is covered by reads
+- **Covered_percent**: What percentage of the contig is covered by reads. This is a useful metric. When the assembly is correct, reads cover the entire contig. If a segment of the contig suddenly lacks mapped reads—reducing the `Covered percent`—that part is likely unreliable or artificially assembled DNA sequence.
 
-> ❓ **Question 2**: Look at the coverage information for contig `NODE_36948_length_1277_cov_4.228314`. What is the average fold coverage (Avg_fold) for this contig?  
+> ❓ **Question 2**: Look at the coverage information for contig `c_...` (look for 60). What is the average fold coverage (Avg_fold) for this contig?  
 > ❓ **Question 3**: How many bases of this contig are covered by reads (Covered_bases)?
 > 
 > **💡 Tip:** Use `grep` to search for this specific contig in the `readDepthPerContig.txt` file. 
