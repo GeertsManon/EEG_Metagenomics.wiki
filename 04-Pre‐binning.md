@@ -146,7 +146,7 @@ Each row represents one SCG (ribosomal protein gene) that was successfully match
 
 **Example interpretation:**
 ```
-scg_name        percent_identity        t_domain        t_phylum        t_class t_order t_family        t_genus t_species       DRC_Cave_A
+scg_name        percent_identity        t_domain        t_phylum        t_class                 t_order         t_family                t_genus         t_species                       DRC_Cave_A
 DRC_Cave_A_Ribosomal_S6_21391   95.5    Bacteria        Pseudomonadota  Gammaproteobacteria     Methylococcales Methylomonadaceae       Methyloglobulus Methyloglobulus sp016874115     62.75894988066826
 ```
 
@@ -180,7 +180,7 @@ anvi-estimate-scg-taxonomy -c contigs.db \
 **Why two steps?**
 
 Separating these steps allows you to:
-1. **First:** Examine the taxonomy results and understand your data
-2. **Then:** Commit the results to your database once you're satisfied
+1. First: Examine the taxonomy results and understand your data
+2. Then: Commit the results to your database once you're satisfied
 
 This is good practice - always inspect your results before permanently storing them!
