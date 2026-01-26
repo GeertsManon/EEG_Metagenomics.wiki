@@ -29,12 +29,12 @@ And now, click `Draw`.
 <img alt="image" src="https://github.com/user-attachments/assets/8e103f70-f7f0-4b2e-b472-a624d1cfd7c7" />
 
 **What you'll see**: 
-- **Central visualization:** A circular dendrogram (A) illustrating how contigs group together based on their sequence composition. Each contig is represented as a branch in this dendrogram. Contigs with similar genomic signatures are thus placed near each other on the dendrogram.
+- **Central visualization:** A circular dendrogram 🅐 illustrating how contigs group together based on their sequence composition. Each contig is represented as a branch in this dendrogram. Contigs with similar genomic signatures are thus placed near each other on the dendrogram.
 - **Layers (rings):** Different data types displayed as concentric rings around the dendrogram
-  - Contig length (B)
-  - Coverage depth (how abundant each contig is) (C)
-  - GC content (percentage of G and C nucleotides) (D)
-  - Taxonomy (ribosomal predictions) (E)
+  - Contig length 🅑
+  - Coverage depth (how abundant each contig is) 🅒
+  - GC content (percentage of G and C nucleotides) 🅓
+  - Taxonomy (ribosomal predictions) 🅔
 - **Interactive controls:** Left sidebar for adjusting visualization settings, selecting contigs, and creating bins
 
 <img alt="image" src="https://github.com/user-attachments/assets/c540855e-f221-4076-81d9-7e847603b419" />
@@ -48,12 +48,12 @@ If you have some free time, you can experiment with the settings in `Main` and `
 Check the checkbox `Realtime taxonomy estimation`.
 
 A few words: 
-- **Realtime taxonomy estimation** (A) - This shows the predicted taxonomic classification for each bin based on the single-copy core genes (SCGs) it contains. Remember when we ran `anvi-estimate-scg-taxonomy`? That command identified SCGs across all your contigs and assigned them taxonomic labels. As you group contigs into bins, Anvi'o examines which SCGs (and their associated taxonomies) are present in each bin and provides a consensus taxonomic prediction. This helps you immediately see what organism you're likely reconstructing - for example, you might see "Bacteria > Pseudomonadota > Gammaproteobacteria > Methylococcales" for a bin containing methylotrophic bacteria.
+- **Realtime taxonomy estimation** 🅐 - This shows the predicted taxonomic classification for each bin based on the single-copy core genes (SCGs) it contains. Remember when we ran `anvi-estimate-scg-taxonomy`? That command identified SCGs across all your contigs and assigned them taxonomic labels. As you group contigs into bins, Anvi'o examines which SCGs (and their associated taxonomies) are present in each bin and provides a consensus taxonomic prediction. This helps you immediately see what organism you're likely reconstructing - for example, you might see "Bacteria > Pseudomonadota > Gammaproteobacteria > Methylococcales" for a bin containing methylotrophic bacteria.
 
-- **Comp. (Completeness)** (B)
+- **Comp. (Completeness)** 🅑
 This estimates what percentage of a complete genome your bin represents. Remember when we ran `anvi-run-hmms` to identify single-copy core genes? A complete bacterial genome should contain a full set of these SCGs (typically 100-140 markers depending on the collection). If your bin has 120 out of 139 expected SCGs, the completeness would be ~86%. Higher completeness means you've captured more of the organism's genome. **Aim for ≥90% for high-quality bins, or ≥50% for medium-quality bins.**
 
-- **Red. (Redundancy/Contamination)** (C)
+- **Red. (Redundancy/Contamination)** 🅒
 This estimates how much contamination (sequences from other organisms) is in your bin. Because single-copy core genes should appear exactly once per genome, finding multiple copies suggests your bin contains sequences from more than one organism. If several SCGs appear 2-3 times, your redundancy/contamination might be 5-10%. Lower is better - you want each SCG to appear just once! **Aim for <5% for high-quality bins, or <10% for medium-quality bins.**
 
 <img alt="image" src="https://github.com/user-attachments/assets/a4cee019-4c2e-466e-a54b-1c55f3aeded6" />
