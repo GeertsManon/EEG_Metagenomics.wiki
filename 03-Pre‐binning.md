@@ -45,7 +45,11 @@ anvi-display-contigs-stats contigs.db
 
 # Creating the Profile Database
 
-Now we need to process the read mapping information and create a **profile database** using `anvi-profile`. While the contigs database stores information about the sequences themselves (contigs, genes, annotations), the profile database stores information about the sample - specifically, how the sequencing reads from this sample cover those contigs. The profile database is essential for the interactive interface. It provides the coverage data that, combined with sequence composition, allows us to visually identify which contigs belong together. Without profiling, we'd have sequences but no information about their abundance in the sample.
+Now we need to process the read mapping information and create a **profile database** using `anvi-profile`. While the contigs database stores information about the sequences themselves (contigs, genes, annotations), the profile database stores information about the sample - specifically, how the sequencing reads from this sample cover those contigs. 
+
+Profiling becomes especially powerful when working with multiple samples. By mapping reads from different samples onto the same set of contigs, you can compare coverage patterns across samples—such as which contigs have high coverage in which samples. Are the patterns consistent across samples, or are they different? Significant differences suggest that samples from different environments likely contain different microbial communities. However, to keep things simple for now, we'll focus on just one sample (DRC_Cave) to learn the basics.
+
+The profile database is essential for the interactive interface. It provides the coverage data that, combined with sequence composition, allows us to visually identify which contigs belong together. Without profiling, we'd have sequences but no information about their abundance in the sample.
 
 ```bash
 anvi-profile \
