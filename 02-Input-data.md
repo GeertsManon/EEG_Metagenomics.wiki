@@ -32,7 +32,7 @@ GCGAAGGCAAGCCAGAGATCAGCGGCAGGACGACGGCGCAAACTTGATCGGCGCTGCG...
 
 **File name**: `mappedReadsToContigs.bam`
 
-A **BAM (Binary Alignment Map)** file is a compressed binary format that stores alignment information - essentially a record of where each sequencing read maps to the assembled contigs. After assembly, we map the original reads back to the contigs to determine the **sequencing depth**, also known as read depth or depth of coverage. The BAM file records the position, orientation, and quality of each read alignment, allowing us to count how many reads support each base in the assembly. This information is used to calculate the average read depth per contig, which indicates how many times a particular DNA sequence was sequenced.
+A **BAM (Binary Alignment Map)** file is a compressed binary format that stores alignment information - essentially a record of where each sequencing read maps to the assembled contigs. After assembly, we map the original reads back to the contigs to determine sequencing depth. The BAM file records the position, orientation, and quality of each read alignment, with each line representing a read, its mapping location, and the quality of the mapping. This allows us to count how many reads support each base in the assembly. This information is used to calculate the average read depth per contig, which indicates how many times a particular DNA sequence was sequenced.
 
 Don't try to open the BAM file, as you need specific tools to read it. If you're curious, this is what it looks like: 
 
@@ -55,7 +55,7 @@ LH00478:262:22JHYLLT4:6:1209:9084:2583    1:N:0:TACACCAT+CAACGACT  153  bin.108_
 
 **File name**: `readDepthPerContig.txt`
 
-While the BAM file contains detailed position-by-position alignment information, a coverage statistics file provides summary metrics for each contig. Instead of storing millions of individual read alignments, it calculates useful statistics such as average read depth, the percentage of the contig covered by reads, and read depth variability. This makes it much easier to quickly assess the quality and reliability of each assembled contig.
+While the BAM file contains detailed position-by-position alignment information, a coverage statistics file provides summary metrics for each contig. Instead of storing millions of individual read alignments, it calculates useful statistics such as average **read depth**, the percentage of the contig covered by reads, and read depth variability. This makes it much easier to quickly assess the quality and reliability of each assembled contig.
 
 You can explore the first lines by typing `head readDepthPerContig.txt`:
 ```
