@@ -70,8 +70,7 @@ anvi-profile \
 **What gets calculated:**
 
 The profiling step processes your BAM file and calculates:
-- **Coverage values** for each contig (average depth, variability)
-- **Detection statistics** (what percentage of each contig is covered by reads)
+- **Coverage values** for each contig (average depth, variability, what percentage of each contig is covered by reads)
 - **Single-nucleotide variants (SNVs)** if present
 - **Hierarchical clustering** of contigs (groups similar contigs together as a starting point)
 
