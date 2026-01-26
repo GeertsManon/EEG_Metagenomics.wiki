@@ -24,7 +24,8 @@ anvi-run-hmms \
     --num-threads 7
 anvi-run-scg-taxonomy \
     -c contigs.db \
-    --num-threads 7
+    --num-threads 7 \
+    --scgs-taxonomy-data-dir $VSC_DATA
 ```
 
 Now run: 
