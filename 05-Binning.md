@@ -171,3 +171,7 @@ This will update the taxonomy predictions for your bins based on all the SCGs th
 >**❓ Question 3:** Some bins might be classified to species level (e.g., *Methylomonas koyamae_C*), while others only to genus (e.g., *Flavobacterium*) or even just family. Why do you think this happens?
 >
 > **💡 Hint:** Think about what the reference database contains.
+
+## Store your bins
+
+Click on `Store bin selection` and then `Store`.
