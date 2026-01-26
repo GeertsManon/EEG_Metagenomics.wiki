@@ -14,7 +14,7 @@ At this stage, we have thousands of contigs that could belong to dozens of diffe
    - **Completeness estimation:** A complete bacterial genome should contain ~100-140 specific SCGs (depending on the marker set). If your bin has 120 out of 139 expected SCGs, it's ~86% complete.
    - **Contamination detection:** Because these genes should appear only once per genome, finding multiple copies suggests your bin contains sequences from more than one organism. If you find 2 copies of the same SCG, your bin is likely contaminated.
 
-2. **Ribosomal RNA genes (rRNAs):** HMMs can also detect ribosomal genes (16S, 23S, 5S rRNA), which are excellent taxonomic markers. These genes are highly conserved but have just enough variation to distinguish different organisms.
+2. **Ribosomal RNA genes (rRNAs):** HMMs can also detect ribosomal genes (16S, 23S, 5S, ... rRNA), which are excellent taxonomic markers. These genes are highly conserved but have just enough variation to distinguish different organisms.
 
 _Why do this before binning?_ This pre-exploration gives us valuable context. If we know certain contigs contain ribosomal genes or specific SCGs, we can use that information to guide our manual binning decisions. More importantly, by running the HMM searches now, we ensure that when we create bins later, Anvi'o can immediately calculate completeness and contamination statistics based on the SCG profiles.
 
