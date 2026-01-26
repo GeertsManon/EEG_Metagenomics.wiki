@@ -96,7 +96,10 @@ conda install -c conda-forge nodejs
 
 **Step 7**: Download databases
 
-
+```
+module load DIAMOND
+anvi-setup-scg-taxonomy --scgs-taxonomy-data-dir $VSC_DATA --num-threads 7
+```
 
 **Step 8**: Verify Installation
 ```bash
