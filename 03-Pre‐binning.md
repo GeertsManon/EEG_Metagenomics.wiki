@@ -94,21 +94,24 @@ anvi-db-info -p PROFILE/PROFILE.db
 
 While `anvi-run-hmms` simply *identifies* which SCGs are present in your contigs, `anvi-estimate-scg-taxonomy` takes it a step further by using those identified SCGs to *predict taxonomy*. It compares the SCG sequences in your data against a reference database of known organisms to estimate what taxonomic groups (domain, phylum, class, genus, species) your contigs belong to. Think of it this way: `anvi-run-hmms` tells you "here are the marker genes," while `anvi-estimate-scg-taxonomy` tells you "based on those marker genes, this looks like it belongs to *Pseudomonas*." 
 
-```
+## Step 1: Estimate taxonomy 
+
+First, let's estimate taxonomy and save the results to a file we can inspect:
+```bash
 anvi-estimate-scg-taxonomy -c contigs.db \
                            -p PROFILE/PROFILE.db \
                            --metagenome-mode \
-                           --compute-scg-coverages \
-                           --update-profile-db-with-taxonomy
+                           --output-file taxonomy_summary.txt \
+                           --compute-scg-coverages
 ```
 
 **What this does:**
 
 - `-c contigs.db`: Your contigs database (contains the SCGs identified by `anvi-run-hmms`)
 - `-p PROFILE/PROFILE.db`: Your profile database (contains coverage information)
-- `--metagenome-mode`: Tells Anvi'o to expect multiple organisms in the sample (as opposed to a single isolate genome). This mode analyzes each contig independently rather than assuming everything belongs to one organism.
+- `--metagenome-mode`: Tells Anvi'o to expect multiple organisms in the sample (as opposed to a single isolate genome). This mode analyzes each contig independently rather than assuming that everything belongs to a single organism.
+- `--output-file taxonomy_summary.txt`: Saves the taxonomic predictions to a file for inspection
 - `--compute-scg-coverages`: Calculate the coverage of each SCG across the sample. This helps determine which taxonomic groups are more abundant - if certain SCGs have high coverage, that organism is likely more prevalent in your cave sample.
-- `--update-profile-db-with-taxonomy`: Store the taxonomic predictions directly in the profile database so they appear as a layer in the interactive interface. Without this flag, results would only be printed to the terminal or saved to a separate file.
 
 **What gets calculated:**
 
@@ -117,5 +120,70 @@ This command:
 2. Compares their sequences against a reference database of known organisms
 3. Assigns taxonomic classifications (domain → phylum → class → order → family → genus → species)
 4. Calculates how abundant each taxonomic group is based on SCG coverage
-5. Stores everything in your profile database for visualization
 
+Let's look at what organisms were detected:
+```bash
+cat taxonomy_summary.txt | column -t
+```
+
+**Important note:** This output shows only the **most frequently detected ribosomal gene** across all contigs - specifically the Ribosomal_S6 gene in this case. Anvi'o selects the single best-represented SCG for taxonomy estimation to provide the most reliable taxonomic signal. While your contigs contain many different SCGs, this focused approach using the most abundant marker gives you a cleaner overview of the dominant organisms in your sample.
+
+**Understanding the output:**
+
+Each row represents one SCG (ribosomal protein gene) that was successfully matched to a known organism:
+
+| Column | Meaning |
+|--------|---------|
+| `scg_name` | The specific SCG gene and contig where it was found |
+| `percent_identity` | How similar this gene is to the reference (higher = more confident match) |
+| `t_domain` → `t_species` | Full taxonomic lineage from domain down to species |
+| `DRC_Cave` | Coverage of this SCG in your sample (higher = more abundant organism) |
+
+**Example interpretation:**
+```
+DRC_Cave_Ribosomal_S6_21007  95.5%  Bacteria > Pseudomonadota > Gammaproteobacteria 
+                                    > Methylococcales > Methylomonadaceae 
+                                    > Methyloglobulus sp016874115
+                                    Coverage: 62.76
+```
+
+This tells us:
+- ✅ Found a ribosomal protein gene on contig 21007
+- ✅ 95.5% similar to known *Methyloglobulus* species
+- ✅ Very high coverage (62.76) - this is likely a dominant organism in the cave!
+
+**Look for patterns:**
+- **High coverage taxa** (>50) are probably abundant in your sample
+- **Low coverage taxa** (<5) might be rare community members
+- **High percent identity** (>98%) suggests known species
+- **Lower identity** (90-95%) might indicate novel species or strains
+
+> **Question:** Based on the `taxonomy_summary.txt` file:
+> 
+> a) Which bacterial phylum appears most frequently in the results?  
+> b) Which organism has the highest coverage (most abundant)?  
+> c) Are there any SCGs with 100% identity to known species?
+
+
+## Step 2: Add taxonomy to Profile Database
+
+Now that we've inspected the results and understand what organisms are present, let's store this information in the profile database so it appears in the interactive interface:
+```bash
+anvi-estimate-scg-taxonomy -c contigs.db \
+                           -p PROFILE/PROFILE.db \
+                           --metagenome-mode \
+                           --compute-scg-coverages \
+                           --update-profile-db-with-taxonomy
+```
+
+**New parameters:**
+
+- `--update-profile-db-with-taxonomy`: Store the taxonomic predictions directly in the profile database so they appear as a layer in the interactive interface. Without this flag, results would only be saved to the file.
+
+**Why two steps?**
+
+Separating these steps allows you to:
+1. **First:** Examine the taxonomy results and understand your data
+2. **Then:** Commit the results to your database once you're satisfied
+
+This is good practice - always inspect your results before permanently storing them!
