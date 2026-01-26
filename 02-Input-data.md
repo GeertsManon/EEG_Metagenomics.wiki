@@ -74,7 +74,7 @@ Key columns:
 
 ---
 
-# 4. Anvi'o Database:
+# 4. Contigs Database:
 
 **File name**: `contigs.db`
 
