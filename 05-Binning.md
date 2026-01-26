@@ -108,7 +108,6 @@ For example: In the image below, notice the region at the bottom - it has notice
 
 <img alt="image" src="https://github.com/user-attachments/assets/349942af-4eab-47a3-8428-f5f89343feb2" />
 
-
 ### 🎯 Quality Assessment
 
 Now compare your bin's metrics to the quality standards:
