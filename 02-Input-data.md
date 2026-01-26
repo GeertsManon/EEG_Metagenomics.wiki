@@ -75,7 +75,7 @@ Key columns:
 
 ---
 
-# 4. Contigs Database:
+# 4. Contigs Database
 
 **File name**: `contigs.db`
 
