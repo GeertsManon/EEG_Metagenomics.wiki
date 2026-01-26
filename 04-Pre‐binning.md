@@ -146,10 +146,8 @@ Each row represents one SCG (ribosomal protein gene) that was successfully match
 
 **Example interpretation:**
 ```
-DRC_Cave_A_Ribosomal_S6_21391  95.5%  Bacteria > Pseudomonadota > Gammaproteobacteria 
-                                    > Methylococcales > Methylomonadaceae 
-                                    > Methyloglobulus sp016874115
-                                    Coverage: 62.76
+scg_name        percent_identity        t_domain        t_phylum        t_class t_order t_family        t_genus t_species       DRC_Cave_A
+DRC_Cave_A_Ribosomal_S6_21391   95.5    Bacteria        Pseudomonadota  Gammaproteobacteria     Methylococcales Methylomonadaceae       Methyloglobulus Methyloglobulus sp016874115     62.75894988066826
 ```
 
 This tells us:
