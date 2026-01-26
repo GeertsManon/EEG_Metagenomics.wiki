@@ -2,7 +2,7 @@
 
 Before we begin grouping contigs into bins, it's helpful to examine what is already in our assembly. Think of this as reconnaissance - we want to understand the types of organisms and genes we are working with before trying to reconstruct their genomes.
 
-At this stage, we have thousands of contigs that could belong to dozens of different organisms. Before using coverage patterns and sequence composition to group them (the actual binning process), we can use gene-based methods to gain initial insights.
+At this stage, we have thousands of contigs that could belong to dozens of different organisms. Before using coverage (read depth) patterns and sequence composition to group them (the actual binning process), we can use gene-based methods to gain initial insights.
 
 ---
 
