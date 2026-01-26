@@ -142,11 +142,11 @@ Each row represents one SCG (ribosomal protein gene) that was successfully match
 | `scg_name` | The specific SCG gene and contig where it was found |
 | `percent_identity` | How similar this gene is to the reference (higher = more confident match) |
 | `t_domain` → `t_species` | Full taxonomic lineage from domain down to species |
-| `DRC_Cave` | Coverage of this SCG in your sample (higher = more abundant organism) |
+| `DRC_Cave-A` | Coverage of this SCG in your sample (higher = more abundant organism) |
 
 **Example interpretation:**
 ```
-DRC_Cave_Ribosomal_S6_21007  95.5%  Bacteria > Pseudomonadota > Gammaproteobacteria 
+DRC_Cave_A_Ribosomal_S6_21391  95.5%  Bacteria > Pseudomonadota > Gammaproteobacteria 
                                     > Methylococcales > Methylomonadaceae 
                                     > Methyloglobulus sp016874115
                                     Coverage: 62.76
@@ -154,20 +154,14 @@ DRC_Cave_Ribosomal_S6_21007  95.5%  Bacteria > Pseudomonadota > Gammaproteobacte
 
 This tells us:
 - ✅ Found a ribosomal protein gene on contig 21007
-- ✅ 95.5% similar to known *Methyloglobulus* species
+- ✅ 95.5% similar to known _Methyloglobulus_ species
 - ✅ Very high coverage (62.76) - this is likely a dominant organism in the cave!
 
-**Look for patterns:**
-- **High coverage taxa** (>50) are probably abundant in your sample
-- **Low coverage taxa** (<5) might be rare community members
-- **High percent identity** (>98%) suggests known species
-- **Lower identity** (90-95%) might indicate novel species or strains
-
-> **Question:** Based on the `taxonomy_summary.txt` file:
+> **❓ Question 5:** Based on the `taxonomy_summary.txt` file, which bacterial phylum appears most frequently in the results
 > 
-> a) Which bacterial phylum appears most frequently in the results?  
-> b) Which organism has the highest coverage (most abundant)?  
-> c) Are there any SCGs with 100% identity to known species?
+> **❓ Question 6:** Which organism has the highest coverage (most abundant)?
+>   
+> **❓ Question 7:** Are there any SCGs with 100% identity to known species?
 
 
 ## Step 2: Add taxonomy to Profile Database
