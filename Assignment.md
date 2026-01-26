@@ -1,3 +1,11 @@
+Create a summary of what 
+
+anvi-summarize -p PROFILE/PROFILE.db \
+               -c contigs.db \
+               -C default \
+               -o BIN_SUMMARY
+
+
 Create a comprehensive table summarizing all your bins. For each bin, record:
 
 | Bin Name | Taxonomy (full lineage) | Completeness (%) | Contamination (%) | % Identity to Reference | Assessment |
