@@ -29,17 +29,13 @@ Now run:
 anvi-display-contigs-stats contigs.db 
 ```
 
-> **Questions**: 
->
->   A) Which archaeal SCG is most frequently found, and how many times across all contigs? 
+> ❓ **Question 1:** Which archaeal SCG or ribosomal gene is most frequently found, and how many times across all contigs? And for bacteria?
 >
 > **💡 Tip:** Hover over the bar plots.
 >
->   B) How many times are bacterial and archaeal SecY proteins found across all contigs? Are any protist SecY proteins identified?
+> ❓ **Question 2:** How many times are bacterial and archaeal SecY proteins found across all contigs? Are any protist SecY proteins identified?
 >
->   C) Which ribosomal gene is most frequently found across all contigs? 
->
->   D) What is the estimated number of genomes per domain in this dataset? 
+> ❓ **Question 3:** What is the estimated number of genomes per domain in this dataset? 
 
 ---
 
