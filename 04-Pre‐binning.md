@@ -97,7 +97,7 @@ anvi-db-info -p PROFILE/PROFILE.db
 
 # Gene annotation
 
-While `anvi-run-hmms` simply *identifies* which SCGs are present in your contigs, `anvi-estimate-scg-taxonomy` takes it a step further by using those identified SCGs to *predict taxonomy*. It compares the SCG sequences in your data against a **reference database** of known organisms to estimate what taxonomic groups (domain, phylum, class, genus, species) your contigs belong to. Think of it this way: `anvi-run-hmms` tells you "here are the marker genes," while `anvi-estimate-scg-taxonomy` tells you "based on those marker genes, this looks like it belongs to *Pseudomonas*." 
+While `anvi-run-hmms` and `anvi-run-scg-taxonomy` simply *identify* which SCGs are present in your contigs, `anvi-estimate-scg-taxonomy` takes it a step further by using those identified SCGs to *predict taxonomy*. It compares the SCG sequences in your data against a **reference database** of known organisms to estimate what taxonomic groups (domain, phylum, class, genus, species) your contigs belong to. Think of it this way: `anvi-run-hmms` tells you "here are the marker genes," while `anvi-estimate-scg-taxonomy` tells you "based on those marker genes, this looks like it belongs to *Pseudomonas*." 
 
 ## Step 1: Estimate taxonomy 
 
