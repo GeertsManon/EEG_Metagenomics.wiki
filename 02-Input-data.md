@@ -67,6 +67,7 @@ Key columns:
 - **Covered_percent**: What percentage of the contig is covered by reads. This is a useful metric. When the assembly is correct, the reads cover the entire contig. If a segment of the contig suddenly lacks mapped reads—reducing the `Covered_percent`—that part is likely unreliable or an artificially assembled DNA sequence.
 
 > ❓ **Question 1**: Look at the coverage information for contig `c_000000005985`. What is the average fold coverage (`Avg_fold`) for this contig?  
+>
 > ❓ **Question 2**: How many bases of this contig are covered by reads (`Covered_bases`)?
 > 
 > **💡 Tip:** Use `grep` to search for this specific contig in the `readDepthPerContig.txt` file. 
@@ -140,7 +141,10 @@ AVAILABLE HMM SOURCES
 ```
 
 > ❓ **Question 3**: How many contigs does this assembly contain?
+>
 > ❓ **Question 4**: What is the total length (in bp) of all contigs combined (i.e., the size of your metagenome)?
+>
+
 ---
 
 # Small recap
