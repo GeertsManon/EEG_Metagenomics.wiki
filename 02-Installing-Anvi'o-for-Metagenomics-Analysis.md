@@ -35,6 +35,25 @@ wget https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh
 # Install to your data directory
 bash Miniconda3-latest-Linux-x86_64.sh -b -p $VSC_DATA/miniconda3
 ```
+If the installation command doesn't work (you see an error about the path), try using the full path instead of the `$VSC_DATA` variable:
+```bash
+# First, find your VSC user number
+pwd
+# This shows something like: /user/leuven/347/vsc34774
+```
+
+Your VSC user number is the last part (e.g., `vsc34774`). Now construct your full path: 
+- Replace XXX with your faculty number (e.g., 347), which comes from the middle part of your home directory path shown by `pwd`
+- Replace vscXXXXX with your VSC username (e.g., vsc34774)
+
+```
+bash Miniconda3-latest-Linux-x86_64.sh -b -p /data/leuven/XXX/vscXXXXX/miniconda3
+```
+
+Example for user vsc34774:
+```bash
+bash Miniconda3-latest-Linux-x86_64.sh -b -p /data/leuven/347/vsc34774/miniconda3
+```
 
 **Step 2**: Configure Your Shell
 
