@@ -115,22 +115,11 @@ conda install -c conda-forge nodejs
 
 **Step 7**: Download databases
 
+To assign taxonomy to our microbial genomes, we need a reference database of known organisms. We'll use the [**Genome Taxonomy Database (GTDB)**](https://gtdb.ecogenomic.org/), which provides standardized taxonomic classifications based on genome phylogeny for bacteria and archaea. This database enables Anvi'o to compare single-copy core genes in your contigs against thousands of reference genomes to predict which organisms are present in your sample.
+
 ```
 module load DIAMOND
 anvi-setup-scg-taxonomy --scgs-taxonomy-data-dir $VSC_DATA --num-threads 7
-```
-
-```
-WARNING
-===============================================
-Please remember that the data anvi'o uses for SCG taxonomy is a courtesy of The
-Genome Taxonomy Database (GTDB), an initiative to establish a standardised
-microbial taxonomy based on genome phylogeny, primarly funded by tax payers in
-Australia. Please don't forget to cite the original work, doi:10.1038/nbt.4229
-by Parks et al to explicitly mention the source of databases anvi'o relies upon
-to estimate genome level taxonomy. If you are not sure how it should look like
-in your methods sections, anvi'o developers will be happy to help you if you
-can't find any published example to get inspiration.
 ```
 
 **Step 8**: Verify Installation
