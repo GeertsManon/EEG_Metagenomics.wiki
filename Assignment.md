@@ -39,35 +39,32 @@ This visualization helps you understand:
 Identify your 5 bins from cave A in this multi-sample view. 
 
 ### Question 2: Abundance table
-Expand your previous table with coverage from all three caves:
+Expand your previous table:
 
-| Bin Name | Taxonomy (full lineage) | Identified to | Completeness (%) | Contamination (%) | Genome Size (Mbp) | Average coverage of Ribosomal S6 gene in cave A | Average coverage of Ribosomal S6 gene in cave B | Average coverage of Ribosomal S6 gene in cave C |
+| Bin Name | Taxonomy (full lineage) | Identified to | Completeness (%) | Contamination (%) | Genome Size (bp) | Average coverage of Ribosomal S6 gene in cave A | Average coverage of Ribosomal S6 gene in cave B | Average coverage of Ribosomal S6 gene in cave C |
 |----------|------------------------|---------------|------------------|-------------------|-------------------|-----------------|-----------------|-----------------|
-| Bin_1 | Bacteria; Pseudomonadota; Gammaproteobacteria; Methylococcales; Methylomonadaceae; Methyloglobulus; sp016874115 | Species | 98.6 | 0.0 | 3.03 | 62.76x | ... | ... |
+| Bin_1 | Bacteria; Pseudomonadota; Gammaproteobacteria; Methylococcales; Methylomonadaceae; Methyloglobulus; sp016874115 | species level | 98.6 | 0.0 | 3,030,873 | 62.76x | ... | ... |
 | Bin_2 | ... | ... | ... | ... | ... | ... | ... | ... |
 | Bin_3 | ... | ... | ... | ... | ... | ... | ... | ... |
 | Bin_4 | ... | ... | ... | ... | ... | ... | ... | ... |
 | Bin_5 | ... | ... | ... | ... | ... | ... | ... | ... |
+
+**💡 Tip:** Check your previously created table `BIN_SUMMARY/bins_summary.txt`.
+
+**💡 Tip:** Explore the `MERGED_taxonomy_summary.txt`, which has been generated for you. 
 
 ### Question 3: Presence & abundance patterns
 
 **a)** Are all bins present in all three caves? Any absent from certain locations?
 
 **b)** Which bins show:
-- **Similar coverage** across all caves (core community)?
+- **Similar coverage** across all caves (core community)? 
 - **Variable coverage** (location-specific)?
 
-**c)** Does abundance ranking change compared to your single-sample analysis?
-
-### Question 4: Diversity & Cave Connectivity
+### Question 4: Diversity & cave connectivity
 
 **a)** Using the Ribosomal S6 family barplot:
-- Which cave has the **highest diversity** (many families, equal proportions)?
-- Which has the **lowest diversity** (dominated by few families)?
+- Which cave has the highest diversity?
+- Which has the lowest diversity?
+- Based on previous findings, hypothesize how the underground river flows through these caves. Sketch a simple flow diagram (A → B → C? or C → A + B?) and explain. 
 
-**b)** Based on community similarity, **hypothesize how the underground river flows** through these caves:
-- Which caves are most similar (likely connected by water flow)?
-- Which is most different (possibly isolated)?
-- Sketch a simple flow diagram (A → B → C? or C → A + B?)
-
-**💡 Hint:** Connected caves share organisms through water flow.
