@@ -1,25 +1,73 @@
+# Context
 
+In the previous practical session (05 Binning), you worked with a single cave metagenomic sample (DRC_cave_A) and manually assembled 5 high-quality bacterial genomes. Now it's time to expand your analysis!
 
+Instead of analyzing just one cave location, you'll now compare three different sampling sites from the same cave system in the Democratic Republic of Congo:
 
-Now that you've created your bins, let's get a broader view of the entire microbial community in this cave sample.
+- **DRC_cave_A** (your original sample)
+- **DRC_cave_B** 
+- **DRC_cave_C** 
+
+---
+
+# Interactive interface and settings
+
+To save time, everything has been done for you in terms of coding. All you need to do is launch the interactive interface:
+
+```bash
+anvi-interactive -p MERGED_PROFILE/PROFILE.db -c contigs.db
+```
+
+Instead of one coverage layer, you'll see three coverage layers - one for each cave location (A, B, C). This allows you to directly compare the abundance of each organism across the three sites.
+
 Go back to the `Main` tab and adjust the following settings (don't forget to click `Draw`):
 
 <img width="487" height="269" alt="image" src="https://github.com/user-attachments/assets/3c075d79-c6f8-4f94-849a-026aadd7db85" />
 
-This displays a proportional barplot of the **Ribosomal S6 gene** - the most prevalent single-copy core gene detected across your contigs. This shows you the **relative proportions** of each family in your sample.
+This displays a proportional barplot of the Ribosomal S6 gene. __Why Ribosomal S6?__ During our `anvi-estimate-scg-taxonomy` step, Anvi'o identified this as the most frequently detected SCG across all contigs, making it the best single marker for estimating community composition. This thus shows you the **relative proportions** of each family in your sample.
 
-**Why Ribosomal S6?** During our `anvi-estimate-scg-taxonomy` step, Anvi'o identified this as the most frequently detected SCG across all contigs, making it the best single marker for estimating community composition.
+This visualization helps you understand:
+- Which taxonomic families dominate the cave microbiome
+- Whether the same families are abundant across all three caves
+- How community composition varies spatially within the cave system
 
-For each family, show the approximate proportion and look up some characteristics. 
+---
 
-| Family | Approximate Proportion (%) | Known Characteristics |
-|--------|---------------------------|----------------------|
-|...|...|...|
-|...|...|...|
+# Assignment
 
-**For the "Known Characteristics" column:**
+### Question 1: Bin identification
+Identify your 5 bins from cave A in this multi-sample view. 
 
-Research each family online to understand:
-- What are their typical metabolic capabilities?
-- What environments are they usually found in?
-- What ecological roles do they play?
+### Question 2: Abundance table
+Expand your previous table with coverage from all three caves:
+
+| Bin Name | Taxonomy (full lineage) | Identified to | Completeness (%) | Contamination (%) | Genome Size (Mbp) | Average coverage of Ribosomal S6 gene in cave A | Average coverage of Ribosomal S6 gene in cave B | Average coverage of Ribosomal S6 gene in cave C |
+|----------|------------------------|---------------|------------------|-------------------|-------------------|-----------------|-----------------|-----------------|
+| Bin_1 | Bacteria; Pseudomonadota; Gammaproteobacteria; Methylococcales; Methylomonadaceae; Methyloglobulus; sp016874115 | Species | 98.6 | 0.0 | 3.03 | 62.76x | ... | ... |
+| Bin_2 | ... | ... | ... | ... | ... | ... | ... | ... |
+| Bin_3 | ... | ... | ... | ... | ... | ... | ... | ... |
+| Bin_4 | ... | ... | ... | ... | ... | ... | ... | ... |
+| Bin_5 | ... | ... | ... | ... | ... | ... | ... | ... |
+
+### Question 3: Presence & abundance patterns
+
+**a)** Are all bins present in all three caves? Any absent from certain locations?
+
+**b)** Which bins show:
+- **Similar coverage** across all caves (core community)?
+- **Variable coverage** (location-specific)?
+
+**c)** Does abundance ranking change compared to your single-sample analysis?
+
+### Question 4: Diversity & Cave Connectivity
+
+**a)** Using the Ribosomal S6 family barplot:
+- Which cave has the **highest diversity** (many families, equal proportions)?
+- Which has the **lowest diversity** (dominated by few families)?
+
+**b)** Based on community similarity, **hypothesize how the underground river flows** through these caves:
+- Which caves are most similar (likely connected by water flow)?
+- Which is most different (possibly isolated)?
+- Sketch a simple flow diagram (A → B → C? or C → A + B?)
+
+**💡 Hint:** Connected caves share organisms through water flow.
