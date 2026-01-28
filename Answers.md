@@ -2,7 +2,7 @@
 
 Conda version: 25.11.1
 
-# 03 Input data
+# 03 Setting up
 
 **Question 1:** 60.11x
 
