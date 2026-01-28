@@ -17,14 +17,6 @@ At this stage, we have thousands of contigs that could belong to dozens of diffe
 
 _Why do this before binning?_ This pre-exploration gives us valuable context. If we know certain contigs contain ribosomal genes or specific SCGs, we can use that information to guide our manual binning decisions. More importantly, by running the HMM searches now, we ensure that when we create bins later, Anvi'o can immediately calculate completeness and contamination statistics based on the SCG profiles.
 
-First, activate the Anvi'o tool we have previously downloaded: 
-
-```
-source activate anvio-9
-```
-
-Then, run:
-
 ```
 anvi-run-hmms \
     -c contigs.db \
