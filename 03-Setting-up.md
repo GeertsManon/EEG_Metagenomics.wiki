@@ -21,8 +21,8 @@ You'll be working with real cave microbiome data from the Democratic Republic of
 All course data is available on the supercomputer. Simply copy the folders to your current directory:
 
 ```
-cp -r /data/leuven/347/vsc34774/caves/EEG_metagenomics/exercises .
-cp -r /data/leuven/347/vsc34774/caves/EEG_metagenomics/assignment .
+cp -r /data/leuven/347/vsc34774/EEG_metagenomics/exercises .
+cp -r /data/leuven/347/vsc34774/EEG_metagenomics/assignment .
 ```
 
 Verify the copy:
