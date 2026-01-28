@@ -16,3 +16,4 @@ Analyze **real metagenomic data** from unexplored cave microbiomes in the Democr
 | [05 Binning](https://github.com/GeertsManon/EEG_Metagenomics/wiki/05-Binning) | 60 min | Launch interactive interface and create 5 high-quality bins |
 | [Assignment](https://github.com/GeertsManon/EEG_Metagenomics/wiki/Assignment) | 60 min | Multi-sample analysis: compare three cave locations |
 
+**Note:** Section 04 involves running just a few lines of code and some time for reading the theoretical background. Section 05 is completely hands-on and practical.
