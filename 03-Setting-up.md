@@ -42,7 +42,7 @@ cd exercises
 ```
 
 
-# Input data
+# Explore input data
 
 Understanding your input data is essential for interpreting the results in Anvi'o, so let's explore these files first before diving into Anvi'o.
 
