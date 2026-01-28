@@ -1,4 +1,3 @@
-# Evolutionary and Ecological Genomics: Metagenomics Practical 🧬
 
 ## Manual Binning with Anvi'o
 
