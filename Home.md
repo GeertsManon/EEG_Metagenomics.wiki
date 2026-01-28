@@ -3,7 +3,7 @@
 
 Analyze **real metagenomic data** from unexplored cave microbiomes in the Democratic Republic of Congo. Learn to reconstruct microbial genomes from environmental samples and discover potentially novel organisms.
 
-## Course structure
+## Course structure and time management
 
 **Total time:** ~2.5 hours (plus assignment)
 
