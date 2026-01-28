@@ -21,6 +21,9 @@ _Why do this before binning?_ This pre-exploration gives us valuable context. If
 anvi-run-hmms \
     -c contigs.db \
     --num-threads 7
+```
+
+```
 anvi-run-scg-taxonomy \
     -c contigs.db \
     --num-threads 7 \
