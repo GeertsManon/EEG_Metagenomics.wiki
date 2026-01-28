@@ -8,6 +8,8 @@ Instead of analyzing just one cave location, you'll now compare three different 
 - **DRC_cave_B** 
 - **DRC_cave_C** 
 
+<img alt="image" src="https://github.com/user-attachments/assets/5cb87d62-466e-4634-847f-ad9f87efe262" />
+
 ---
 
 # Interactive interface and settings
@@ -24,7 +26,7 @@ Go back to the `Main` tab and adjust the following settings (don't forget to cli
 
 <img width="487" height="269" alt="image" src="https://github.com/user-attachments/assets/3c075d79-c6f8-4f94-849a-026aadd7db85" />
 
-This displays a proportional barplot of the Ribosomal S6 gene. __Why Ribosomal S6?__ During our `anvi-estimate-scg-taxonomy` step, Anvi'o identified this as the most frequently detected SCG across all contigs, making it the best single marker for estimating community composition. This thus shows you the **relative proportions** of each family in your sample.
+This displays a proportional barplot of the Ribosomal S6 gene. __Why Ribosomal S6?__ During our `anvi-estimate-scg-taxonomy` step, Anvi'o identified this as the most frequently detected SCG across all contigs, making it the best single marker for estimating community composition. This thus shows you the **relative proportions** of each family across your samples.
 
 This visualization helps you understand:
 - Which taxonomic families dominate the cave microbiome
@@ -35,10 +37,10 @@ This visualization helps you understand:
 
 # Assignment
 
-### Question 1: Bin identification
-Identify your 5 bins from cave A in this multi-sample view. 
+### Question 1
+Identify your five previously designated bins in this multi-sample view. 
 
-### Question 2: Abundance table
+### Question 2
 Expand your previous table:
 
 | Bin Name | Taxonomy (full lineage) | Identified to | Completeness (%) | Contamination (%) | Genome Size (bp) | Average coverage of Ribosomal S6 gene in cave A | Average coverage of Ribosomal S6 gene in cave B | Average coverage of Ribosomal S6 gene in cave C |
@@ -53,16 +55,14 @@ Expand your previous table:
 
 **💡 Tip:** Explore the `MERGED_taxonomy_summary.txt`, which has been generated for you. 
 
-### Question 3: High-quality genomes
+### Question 3
 
-Which organisms, represented by high-quality genomes, are found in all three caves? Are there any organisms missing from specific locations? Are there unique organisms exclusive to certain caves? Answer in max three sentences. 
+Which organisms, represented by high-quality genomes, are found in all three caves? Are there any organisms missing from specific locations? Are there organisms exclusive to certain caves? Answer in no more than three sentences. 
 
-### Question 4: Ribosomal S6 family barplot
+### Question 4
 
-Considering the Ribosomal S6 family barplot, which includes medium- and low-quality genomes and therefore shows greater diversity compared to only high-quality genomes, which cave exhibits the highest diversity? And which one has the lowest? Answer in max three sentences. 
+Considering the Ribosomal S6 family barplot, which includes medium- and low-quality genomes and therefore shows greater diversity compared to only high-quality genomes, which cave exhibits the highest diversity? And which one has the lowest? Answer in no more than three sentences. 
 
-### Question 5: Cave connectivity
+### Question 5
 
-Based on previous findings, hypothesize how the underground river flows through these caves. Sketch a simple flow diagram (A → B → C?, C → A + B?, ...) and explain. 
-
-<img alt="image" src="https://github.com/user-attachments/assets/5cb87d62-466e-4634-847f-ad9f87efe262" />
+Based on previous findings, hypothesize how the underground river flows through these caves. Sketch a simple flow diagram (A → B → C?, C → A + B?, ...) and explain. Answer in no more than five sentences. 
