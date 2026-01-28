@@ -7,8 +7,6 @@ This guide will walk you through installing Anvi'o on the VSC (Vlaams Supercompu
 
 For more detailed information or troubleshooting, please consult these official sources.
 
----
-
 # What you'll install
 
 ## Conda
@@ -20,8 +18,6 @@ For more detailed information or troubleshooting, please consult these official 
 **Anvi'o** (Analysis and Visualization platform for 'omics data) is an interactive platform for genome binning and visualization. We'll use it to manually group assembled contigs into genome bins - essentially reconstructing individual genomes from mixed microbial communities.
 
 🌐 [Anvi'o Website](https://anvio.org/) | 📖 [Anvi'o Tutorials](https://anvio.org/learn/)
-
----
 
 # Installation steps
 
@@ -146,7 +142,6 @@ Auxiliary data storage .......................: 2
 Workflow configurations ......................: 4                                                                                                                                                                     
 ```
 
----
 
 # Troubleshooting
 
