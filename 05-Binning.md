@@ -12,7 +12,6 @@ We use two main types of information:
 
 When contigs cluster together based on *both* sequence composition *and* coverage, there's a strong likelihood they come from the same genome!
 
----
 
 # Launching the interactive interface
 
@@ -42,8 +41,6 @@ And now, click `Draw`.
 
 <img alt="image" src="https://github.com/user-attachments/assets/c540855e-f221-4076-81d9-7e847603b419" />
 
----
-
 # Settings
 
 To facilitate manual binning, adjust the following settings: 
@@ -57,8 +54,6 @@ To facilitate manual binning, adjust the following settings:
 <img alt="image" src="https://github.com/user-attachments/assets/5cd77c42-cc32-49b7-8c82-cf09716a8166" />
 
 - Then click `Draw` again
-
----
 
 # The binning tab
 
@@ -78,8 +73,6 @@ This estimates what percentage of a complete genome your bin represents. Remembe
 This estimates how much contamination (sequences from other organisms) is in your bin. Because single-copy core genes should appear exactly once per genome, finding multiple copies suggests your bin contains sequences from more than one organism. If several SCGs appear 2-3 times, your redundancy/contamination might be 5-10%. Lower is better - you want each SCG to appear just once! **Aim for <5% for high-quality bins, or <10% for medium-quality bins.**
 
 <img alt="image" src="https://github.com/user-attachments/assets/d0fc9311-8ec1-4c05-8c9e-c453f8646da8" />
-
----
 
 # Creating our first bin
 
@@ -110,8 +103,6 @@ For example, in the image below, observe the region at the lower left—it has n
    - **Red.** (Redundancy/Contamination): Percentage of duplicated SCGs (e.g., **0.0%** ✅)
    - **Predicted taxonomy:** Real-time taxonomic classification based on SCGs present (e.g., *(s) Methyloglobulus sp016874115*)
 
----
-
 # Evaluating our first bin
 
 Now compare your bin's metrics to the quality standards:
@@ -129,8 +120,6 @@ In our example:
 **🎉 Jackpot! Your first bin is high-quality!** 
 
 This means you've successfully reconstructed a near-complete, uncontaminated genome from metagenomic contigs! You've just isolated *Methyloglobulus sp016874115* - a methylotrophic bacterium from the DRC cave. 
-
----
 
 # Creating additional bins
 
