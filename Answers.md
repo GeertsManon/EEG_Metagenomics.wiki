@@ -2,8 +2,6 @@
 
 Conda version: 25.11.1
 
----
-
 # 03 Input data
 
 **Question 1:** 60.11x
@@ -13,8 +11,6 @@ Conda version: 25.11.1
 **Question 3:** 8,516 contigs
 
 **Question 4:** 29,138,064 bp
-
----
 
 # 04 Pre‐binning
 
@@ -36,8 +32,6 @@ Conda version: 25.11.1
 
 **Question 7:** Yes, two (Sediminibacterium and Methylomonas koyamae_C)
 
----
-
 # 05 Binning
 
 **Question 1:** Yes, for example, Sediminibacterium has a Ribosomal S6 gene coverage of 94.42x, as shown in `taxonomy_summary.txt`. In the interactive interface, the coverage pattern of each contig in this particular bin (black) is around 100x. Additionally, the taxonomy is similar. 
@@ -47,8 +41,6 @@ Conda version: 25.11.1
 **Question 3:** We are comparing identified SCG against a reference database. Our taxonomic predictions thus depend on the quality and completeness of that database. Additionally, we are analyzing a relatively unexplored cave system in terms of microbial community, so it's possible we have discovered some novel lineages! 
 
 **Question 4:** See next answer.
-
----
 
 # Assignment
 
