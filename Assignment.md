@@ -1,6 +1,6 @@
 # Context
 
-In the previous practical session (05 Binning), you worked with a single cave metagenomic sample (DRC_cave_A) and manually assembled 5 high-quality bacterial genomes. Now it's time to expand your analysis!
+In the previous practical session, you worked with a single cave metagenomic sample (DRC_cave_A) and manually assembled 5 high-quality bacterial genomes. Now it's time to expand your analysis!
 
 Instead of analyzing just one cave location, you'll now compare three different sampling sites from the same cave system in the Democratic Republic of Congo:
 
