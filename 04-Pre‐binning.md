@@ -4,8 +4,6 @@ Before we begin grouping contigs into bins, it's helpful to examine what is alre
 
 At this stage, we have thousands of contigs that could belong to dozens of different organisms. Before using coverage (read depth) patterns and sequence composition to group them (the actual binning process), we can use gene-based methods to gain initial insights.
 
----
-
 # Gene detection
 
 **HMM (Hidden Markov Model)** sources are collections of statistical models that can recognize specific genes or protein families based on their sequence patterns. Gene detection using these models allows us to identify specific genes without knowing which organism they belong to. We'll use two particularly useful sets of genes:
@@ -50,8 +48,6 @@ anvi-display-contigs-stats contigs.db
 >
 > ❓ **Question 3:** What is the estimated number of genomes per domain in this dataset? 
 
----
-
 # Creating the Profile Database
 
 Now we need to process the read mapping information and create a **profile database** using `anvi-profile`. While the contigs database stores information about the sequences themselves (contigs, genes, annotations), the profile database stores information about the sample - specifically, how the sequencing reads from this sample cover those contigs. 
@@ -93,8 +89,6 @@ anvi-db-info -p PROFILE/PROFILE.db
 ```
 
 > **❓ Question 4:** How many contigs were dropped? 
-
----
 
 # Taxonomic annotation
 
