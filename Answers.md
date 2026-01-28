@@ -1,6 +1,6 @@
 # 02 Installing Anvi'o for Metagenomics Analysis
 
-Conda version: 25.11.1
+**Question 1:** Conda version: 25.11.1
 
 # 03 Setting up
 
