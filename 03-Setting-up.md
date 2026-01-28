@@ -1,28 +1,69 @@
-# Introduction
+# Set up your environment
 
-You'll be working with real cave microbiome data from the Democratic Republic of Congo, specifically the metagenomic sequencing of the **DRC_cave_A** sample. When you begin the practical, you'll have access to several key files, prepared for you to complete today's session. Understanding your input data is essential for interpreting the results in Anvi'o, so let's explore these files first before diving into Anvi'o. 
+Create a new directory for today's sessions and navigate into it:
 
----
+```
+cd $VSC_DATA
+mkdir EEG_metagenomics
+cd EEG_metagenomics
+```
 
-# Download data 
+Load the necessary tools for today's sessions: 
+```
+module load DIAMOND
+source activate anvio-9
+```
 
-___
+# Download data
 
-# 1. Assembly
+You'll be working with real cave microbiome data from the Democratic Republic of Congo, specifically the metagenomic sequencing of the **DRC_cave_A** sample. When you begin the practical, you'll have access to several key files, prepared for you to complete today's session.  
+
+All course data is available on the supercomputer. Simply copy the folders to your current directory:
+
+```
+cp -r /data/leuven/347/vsc34774/caves/EEG_metagenomics/exercises .
+cp -r /data/leuven/347/vsc34774/caves/EEG_metagenomics/assignment .
+```
+
+Verify the copy:
+```
+tree
+```
+
+This will output: 
+```
+
+```
+
+
+Go to the folder `exercises`: 
+```
+cd exercises
+```
+
+
+# Input data
+
+Understanding your input data is essential for interpreting the results in Anvi'o, so let's explore these files first before diving into Anvi'o.
+
+## 1. Assembly
 
 **File name**: `contigs.fasta`
 
 A **FASTA file** is a text format for storing DNA or protein sequences. In the context of metagenome assembly, it contains the reconstructed sequences (**contigs**) that the assembler created by piecing together overlapping sequencing reads. Each contig represents a continuous stretch of DNA sequence from an organism in your sample. The file has a simple structure: header lines start with `>` and contain the sequence name, followed by lines of nucleotide sequence (A, T, G, C).
 
-You can explore the first lines by typing `head contigs.fasta`:
+You can explore the first lines by typing:
+```
+head contigs.fasta
+```
+
+This will output: 
 ```
 >c_000000000001
 GCGAAGGCAAGCCAGAGATCAGCGGCAGGACGACGGCGCAAACTTGATCGGCGCTGCGACGCAACTCCAATCCGCGGT...
 ```
 
----
-
-# 2. Mapping
+## 2. Mapping
 
 **File name**: `mappedReadsToContigs.bam`
 
@@ -43,15 +84,18 @@ LH00478:262:22JHYLLT4:6:2418:9084:9923    1:N:0:TACACCAT+CAACGACT  163  c_000000
 LH00478:262:22JHYLLT4:6:1209:9084:2583    1:N:0:TACACCAT+CAACGACT  153  c_000000000001  86  45  151=       =               86    0     GCCGCGCTCCACGTCGGGTTGAGGTGGATCGAGATCGAGCCCGTGGTGCCGATGGCGTCTTTGGACGACACGTGAATGCTGCCTGTCGTCTCCACAGAGCCCGTCGAAATGTACTTGGTCGATGCAATGACGATGCCCGAGATGCTCGTGC  IIIII9IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII9IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII-IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII  NM:i:0  AM:i:0
 ```
 
----
-
-# 3. Read depth
+## 3. Read depth
 
 **File name**: `readDepthPerContig.txt`
 
 While the BAM file contains detailed position-by-position alignment information, a read depth statistics file provides summary metrics for each contig. Instead of storing millions of individual read alignments, it calculates useful statistics such as average read depth, the percentage of the contig covered by reads, and read depth variability. This makes it much easier to quickly assess the quality and reliability of each assembled contig.
 
-You can explore the first lines by typing `head readDepthPerContig.txt`:
+You can explore the first lines by typing:
+```
+head readDepthPerContig.txt
+```
+
+This will output: 
 ```
 #ID             Avg_fold  Length  Ref_GC  Covered_percent  Covered_bases  Plus_reads  Minus_reads  Read_GC  Median_fold  Std_Dev
 c_000000000001  10.6976   25924   0.0000  100.0000         25924          938         946          0.6895   11           4.48
@@ -77,16 +121,19 @@ Key columns:
 > **💡 Tip:** Use `grep` to search for this specific contig in the `readDepthPerContig.txt` file. 
 >
 
----
 
-# 4. Contigs Database
+## 4. Contigs Database
 
 **File name**: `contigs.db`
 
 The `contigs.db` is a SQLite database created by Anvi'o to organize all analysis results in a structured, queryable format. Currently, it includes the contigs from `contigs.fasta` along with gene predictions or **gene calls**. During this session, we'll incorporate additional layers of information, such as taxonomic annotations and manual binning decisions.
 
-You can explore the **contigs database** by typing `anvi-db-info contigs.db`:
+You can explore the **contigs database** by typing:
+```
+anvi-db-info contigs.db
+```
 
+This will output: 
 ```
 DB Info (no touch)
 ===============================================
@@ -148,8 +195,6 @@ AVAILABLE HMM SOURCES
 >
 > ❓ **Question 4**: What is the total length (in bp) of all contigs combined (i.e., the size of your metagenome)?
 >
-
----
 
 # Small recap
 
