@@ -78,11 +78,6 @@ The profiling step processes your BAM file and calculates:
 - **Single-nucleotide variants (SNVs)** if present
 - **Hierarchical clustering** of contigs (groups similar contigs together as a starting point)
 
-Now run: 
-```
-anvi-db-info -p PROFILE/PROFILE.db
-```
-
 > **❓ Question 4:** How many contigs were dropped? 
 
 # Taxonomic annotation
