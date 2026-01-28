@@ -1,24 +1,4 @@
-Create a summary of your stored bins:  
 
-```
-anvi-summarize -p PROFILE/PROFILE.db \
-               -c contigs.db \
-               -C default \
-               -o BIN_SUMMARY
-```
-
-You will find some interesting information in `BIN_SUMMARY/bins_summary.txt`
-
-Create a comprehensive table summarizing all your bins. For each bin, record:
-
-| Bin Name | Taxonomy (full lineage) | Completeness (%) | Contamination (%) | Genome Size (Mbp) |
-|----------|------------------------|------------------|-------------------|-------------------|
-| Bin_1 | Bacteria; Pseudomonadota; Gammaproteobacteria; Methylococcales; Methylomonadaceae; Methyloglobulus; sp016874115 | 98.6 | 0.0 | 3.03 |
-| Bin_2 | ... | ... | ... | ... |
-| Bin_3 | ... | ... | ... | ... |
-| Bin_4 | ... | ... | ... | ... |
-| Bin_5 | ... | ... | ... | ... |
-| Bin_6 | ... | ... | ... | ... |
 
 
 Now that you've created your bins, let's get a broader view of the entire microbial community in this cave sample.
