@@ -28,7 +28,7 @@ It will open an interactive session based on different layers of information:
 
 And now, click `Draw`.
 
-<img alt="image" src="https://github.com/user-attachments/assets/8e103f70-f7f0-4b2e-b472-a624d1cfd7c7" />
+<img alt="image" src="https://github.com/user-attachments/assets/4b8cdfb4-b74a-47e3-b216-86d1121a0cc6" />
 
 **What you'll see**: 
 - **Central visualization:** A circular dendrogram 🅐 illustrating how contigs group together based on their sequence composition. Each contig is represented as a branch in this dendrogram. Contigs with similar genomic signatures are thus placed near each other on the dendrogram.
@@ -39,7 +39,7 @@ And now, click `Draw`.
   - Taxonomy (ribosomal predictions) 🅔
 - **Interactive controls:** Left sidebar for adjusting visualization settings, selecting contigs, and creating bins
 
-<img alt="image" src="https://github.com/user-attachments/assets/c540855e-f221-4076-81d9-7e847603b419" />
+<img alt="image" src="https://github.com/user-attachments/assets/933cf8c2-33fe-4d98-9e37-0f4c30344ee2" />
 
 # Settings
 
@@ -47,19 +47,22 @@ To facilitate manual binning, adjust the following settings:
 
 - In the `Main` tab: 
    
-<img alt="image" src="https://github.com/user-attachments/assets/3591f399-0d97-419b-b70f-57fcd6f9afd4" />
+<img alt="image" src="https://github.com/user-attachments/assets/43ad6513-0f04-4c02-ae28-5a66cf05f7ba" />
 
 - In the `Options` tab: 
 
 <img alt="image" src="https://github.com/user-attachments/assets/5cd77c42-cc32-49b7-8c82-cf09716a8166" />
 
-- Then click `Draw` again
+- Then click `Draw` again, which should result in:
+
+<img alt="image" src="https://github.com/user-attachments/assets/aeaecf9a-936d-4e40-bf53-c65cad4894d5" />
+
 
 # The binning tab
 
 Let's go to the tab `Bin`.
 
-<img alt="image" src="https://github.com/user-attachments/assets/68593b33-702b-40ca-8d35-c31114093e40" />
+<img alt="image" src="https://github.com/user-attachments/assets/ebeedbe8-f50a-4976-b6ee-8ff6c43a9209" />
 
 Check the checkbox `Realtime taxonomy estimation`.
 
@@ -72,7 +75,7 @@ This estimates what percentage of a complete genome your bin represents. Remembe
 - **Red. (Redundancy/Contamination)** 🅒
 This estimates how much contamination (sequences from other organisms) is in your bin. Because single-copy core genes should appear exactly once per genome, finding multiple copies suggests your bin contains sequences from more than one organism. If several SCGs appear 2-3 times, your redundancy/contamination might be 5-10%. Lower is better - you want each SCG to appear just once! **Aim for <5% for high-quality bins, or <10% for medium-quality bins.**
 
-<img alt="image" src="https://github.com/user-attachments/assets/d0fc9311-8ec1-4c05-8c9e-c453f8646da8" />
+<img alt="image" src="https://github.com/user-attachments/assets/653f1557-7091-4cf5-8449-a9007b90f27e" />
 
 # Creating our first bin
 
@@ -87,12 +90,12 @@ For example, in the image below, observe the region at the lower left—it has n
 
 1. Hover over the branches
 
-<img alt="image" src="https://github.com/user-attachments/assets/892a0474-0cef-40c3-855e-71224fd86b91" />
+<img alt="image" src="https://github.com/user-attachments/assets/7c29b3b9-d7f9-48b7-880d-59beb1d24e1e" />
 
 2. Click to select
 3. Check the instant feedback
 
-<img alt="image" src="https://github.com/user-attachments/assets/1c3f8098-b28d-4d42-8e93-baa8633a82b6" />
+<img alt="image" src="https://github.com/user-attachments/assets/a08ca028-bd20-4ebb-a254-999b119828a7" />
 
    As soon as you make a selection, the **Bins panel** (left sidebar) immediately shows:
    
