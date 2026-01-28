@@ -55,14 +55,14 @@ Expand your previous table:
 
 ### Question 3: High-quality genomes
 
-Which species (represented by a high-quality genome) are present in all three caves? Any absent from certain locations? Any unique species for a certain location?
+Which organisms, represented by high-quality genomes, are found in all three caves? Are there any organisms missing from specific locations? Are there unique organisms exclusive to certain caves? Answer in max three sentences. 
 
 ### Question 4: Ribosomal S6 family barplot
 
-Using the Ribosomal S6 family barplot (which also contains medium- and low-quality genomes and thus represent a higher diversity compared to only high-quality ones), which cave has the highest diversity? Which has the lowest diversity?
+Considering the Ribosomal S6 family barplot, which includes medium- and low-quality genomes and therefore shows greater diversity compared to only high-quality genomes, which cave exhibits the highest diversity? And which one has the lowest? Answer in max three sentences. 
 
 ### Question 5: Cave connectivity
 
-Based on previous findings, hypothesize how the underground river flows through these caves. Sketch a simple flow diagram (A → B → C?, C → A + B?, B → C → A, ...) and explain. 
+Based on previous findings, hypothesize how the underground river flows through these caves. Sketch a simple flow diagram (A → B → C?, C → A + B?, ...) and explain. 
 
 <img alt="image" src="https://github.com/user-attachments/assets/5cb87d62-466e-4634-847f-ad9f87efe262" />
