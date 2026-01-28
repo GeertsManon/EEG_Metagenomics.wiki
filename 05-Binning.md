@@ -185,12 +185,14 @@ anvi-summarize -p PROFILE/PROFILE.db \
 
 You will find some interesting information in `BIN_SUMMARY/bins_summary.txt`
 
->**❓ Question 4:** Create a comprehensive table summarizing all your bins. For each bin, record:
+>**❓ Question 4:** Create a comprehensive table summarizing all your bins. This will serve for the assignment. For each bin, record:
 >
->| Bin Name | Taxonomy (full lineage) | Identified to | Completeness (%) | Contamination (%) | Genome Size (Mbp) | Average coverage of ribosomal S6 gene |
+>| Bin Name | Taxonomy (full lineage) | Identified to | Completeness (%) | Contamination (%) | Genome Size (bp) | Average coverage of ribosomal S6 gene |
 >|----------|------------------------|------------------|------------------|-------------------|-------------------| -------------------|
->| Bin_1 | Bacteria; Pseudomonadota; Gammaproteobacteria; Methylococcales; Methylomonadaceae; Methyloglobulus; sp016874115 | species level | 98.6 | 0.0 | 3.03 | 62.76x
+>| Bin_1 | Bacteria; Pseudomonadota; Gammaproteobacteria; Methylococcales; Methylomonadaceae; Methyloglobulus; sp016874115 | species level | 98.6 | 0.0 | 3,030,873 | 62.76x
 >| Bin_2 | ... | ... | ... | ... | ... | ... |
 >| Bin_3 | ... | ... | ... | ... | ... | ... |
 >| Bin_4 | ... | ... | ... | ... | ... | ... |
 >| Bin_5 | ... | ... | ... | ... | ... | ... |
+>
+>**❓ Question 5:** Compare your table with your neighbors' table. Did they achieve better results in terms of completeness and contamination for certain bins? 
