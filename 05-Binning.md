@@ -132,7 +132,7 @@ Great work on your first bin! Now, let's continue and reconstruct more genomes f
 
 For this practical session, **focus on identifying 5 high-quality prokaryotic bins**. 
 
-Why this target? Remember when we ran `anvi-estimate-scg-taxonomy` and examined the `taxonomy_summary.txt` file? That output showed us 9 distinct ribosomal genes from different organisms, suggesting roughly 10-15 genomes are present in this sample. However, not all of them will be easy to bin:
+Why this target? Remember when we ran `anvi-estimate-scg-taxonomy` and examined the `taxonomy_summary.txt` file? That output showed us 13 distinct ribosomal genes from different organisms, suggesting roughly 10-15 genomes are present in this sample. However, not all of them will be easy to bin:
 
 - Some organisms are **low abundance** with fragmented assemblies (i.e., incomplete)
 - This sample also contains **eukaryotic and viral contigs** that won't be detected by bacterial/archaeal SCGs
