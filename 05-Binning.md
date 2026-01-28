@@ -50,13 +50,11 @@ To facilitate manual binning, adjust the following settings:
 
 - In the `Main` tab: 
    
-<img width="500" alt="image" src="https://github.com/user-attachments/assets/76d7dea2-956a-40f6-93f8-64698788e26d" />
-<img width="500" alt="image" src="https://github.com/user-attachments/assets/a44efe15-43eb-4641-ba72-591abc8c9053" />
+<img alt="image" src="https://github.com/user-attachments/assets/3591f399-0d97-419b-b70f-57fcd6f9afd4" />
 
 - In the `Options` tab: 
 
-<img width="500" alt="image" src="https://github.com/user-attachments/assets/983e99cc-c696-411d-b556-14796a68dca5" /> 
-<img width="500" alt="image" src="https://github.com/user-attachments/assets/d339ede9-0dc0-4d81-a361-332f5377462b" />
+<img alt="image" src="https://github.com/user-attachments/assets/5cd77c42-cc32-49b7-8c82-cf09716a8166" />
 
 - Then click `Draw` again
 
@@ -138,16 +136,15 @@ This means you've successfully reconstructed a near-complete, uncontaminated gen
 
 Great work on your first bin! Now, let's continue and reconstruct more genomes from this cave sample.
 
-## Find 5-6 High-Quality Prokaryotic Bins
+## Find 5 High-Quality Prokaryotic Bins
 
-For this practical session, **focus on identifying 5 to 6 medium- to high-quality prokaryotic bins**. 
+For this practical session, **focus on identifying 5 high-quality prokaryotic bins**. 
 
 Why this target? Remember when we ran `anvi-estimate-scg-taxonomy` and examined the `taxonomy_summary.txt` file? That output showed us **13 distinct ribosomal genes** from different organisms, suggesting roughly 10-15 genomes are present in this sample. However, not all of them will be easy to bin:
 
-- Some organisms are **low abundance** with fragmented assemblies
+- Some organisms are **low abundance** with fragmented assemblies (i.e., incomplete)
 - This sample also contains **eukaryotic and viral contigs** that won't be detected by bacterial/archaeal SCGs
 - Some closely related strains may be difficult to separate cleanly
-- Time management: Focusing on 5-6 quality bins lets you complete the full workflow
 
 **⚠️ ⚠️ ⚠️ CRITICAL: Starting a new bin**
 
@@ -171,7 +168,29 @@ This will update the taxonomy predictions for your bins based on all the SCGs th
 >**❓ Question 3:** Some bins might be classified to species level (e.g., *Methylomonas koyamae_C*), while others only to genus (e.g., *Flavobacterium*) or even just family. Why do you think this happens?
 >
 > **💡 Hint:** Think about what the reference database contains.
+>
 
 ## Store your bins
 
 Click on `Store bin selection` and then `Store`.
+
+Create a summary of your stored bins:  
+
+```
+anvi-summarize -p PROFILE/PROFILE.db \
+               -c contigs.db \
+               -C default \
+               -o BIN_SUMMARY
+```
+
+You will find some interesting information in `BIN_SUMMARY/bins_summary.txt`
+
+>**❓ Question 4:** Create a comprehensive table summarizing all your bins. For each bin, record:
+>
+>| Bin Name | Taxonomy (full lineage) | Identified to | Completeness (%) | Contamination (%) | Genome Size (Mbp) | Average coverage of ribosomal S6 gene |
+>|----------|------------------------|------------------|------------------|-------------------|-------------------| -------------------|
+>| Bin_1 | Bacteria; Pseudomonadota; Gammaproteobacteria; Methylococcales; Methylomonadaceae; Methyloglobulus; sp016874115 | species level | 98.6 | 0.0 | 3.03 | 62.76x
+>| Bin_2 | ... | ... | ... | ... | ... | ... |
+>| Bin_3 | ... | ... | ... | ... | ... | ... |
+>| Bin_4 | ... | ... | ... | ... | ... | ... |
+>| Bin_5 | ... | ... | ... | ... | ... | ... |
