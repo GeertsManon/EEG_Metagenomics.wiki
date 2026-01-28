@@ -42,11 +42,12 @@ This will output:
 │   └── MERGED_taxonomy_summary.txt
 └── exercises
     ├── contigs.db
+    ├── contigs.fasta
     ├── mappedReadsToContigs.bam
     ├── mappedReadsToContigs.bam.bai
     └── readDepthPerContig.txt
 
-3 directories, 9 files
+3 directories, 10 files
 ```
 
 
