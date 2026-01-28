@@ -125,7 +125,7 @@ This means you've successfully reconstructed a near-complete, uncontaminated gen
 
 Great work on your first bin! Now, let's continue and reconstruct more genomes from this cave sample.
 
-## Find 5 high-quality bacterial Bins
+## Step 1: Find 5 high-quality bacterial Bins
 
 For this practical session, **focus on identifying 5 high-quality prokaryotic bins**. 
 
@@ -144,7 +144,7 @@ Here's why:
 - Your new selection will be added to (or replace) the previous bin
 - This can accidentally contaminate your carefully curated bins!
 
-## Recalculate taxonomy
+## Step 2: Recalculate taxonomy
 
 Click the `Recalculate / Show Taxonomy for Bins` button in the `Bins` panel.
 
@@ -159,7 +159,7 @@ This will update the taxonomy predictions for your bins based on all the SCGs th
 > **💡 Hint:** Think about what the reference database contains.
 >
 
-## Store your bins
+## Step 3: Store your bins
 
 Click on `Store bin selection` and then `Store`.
 
