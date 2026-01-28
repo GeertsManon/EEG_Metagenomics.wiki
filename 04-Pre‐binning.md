@@ -96,9 +96,15 @@ anvi-db-info -p PROFILE/PROFILE.db
 
 ---
 
-# Gene annotation
+# Taxonomic annotation
 
-While `anvi-run-hmms` and `anvi-run-scg-taxonomy` simply *identify* which SCGs are present in your contigs, `anvi-estimate-scg-taxonomy` takes it a step further by using those identified SCGs to *predict taxonomy*. It compares the SCG sequences in your data against a **reference database** of known organisms to estimate what taxonomic groups (domain, phylum, class, genus, species) your contigs belong to. Think of it this way: `anvi-run-hmms` tells you "here are the marker genes," while `anvi-estimate-scg-taxonomy` tells you "based on those marker genes, this looks like it belongs to *Pseudomonas*." 
+We've now run two complementary commands that work together to identify and classify genes in your data:
+- `anvi-run-hmms` identifies which SCGs are present in your contigs.
+- `anvi-run-scg-taxonomy` compares each individual SCG sequence against the GTDB reference database and assigns taxonomic classifications to each gene.
+
+Now we need to take this gene-level information and translate it into something more useful: _what organisms are in our sample?_
+
+This is where `anvi-estimate-scg-taxonomy` comes in. While the previous steps classified individual genes, `anvi-estimate-scg-taxonomy` provides a **consensus taxonomic prediction** for entire contigs or bins by considering all marker genes together. Instead of having scattered gene-level classifications, you'll get clear statements like "this contig most likely belongs to *Methyloglobulus*" based on agreement across multiple SCGs. 
 
 ## Step 1: Estimate taxonomy 
 
