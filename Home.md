@@ -9,7 +9,7 @@ Analyze **real metagenomic data** from unexplored cave microbiomes in the Democr
 
 | Section | Time | Description |
 |---------|------|-------------|
-| [01 Connect with the Supercomputer](./01-Connect-with-the-supercomputer) | 15 min | Access VSC and navigate the system |
+| [01 Connect with the supercomputer](https://github.com/GeertsManon/EEG_Metagenomics/wiki/01-Connect-with-the-supercomputer) | 15 min | Access VSC and navigate the system |
 | [02 Installing Anvi'o for Metagenomics Analysis](https://github.com/GeertsManon/EEG_Metagenomics/wiki/02-Installing-Anvi'o-for-Metagenomics-Analysis) | 20 min | **⚠️ Complete before class** - Install Anvi'o and download databases |
 | [03 Setting Up](./03-Setting-up) | 20 min | Access course data and explore input files |
 | [04 Pre-binning](./04-Pre‐binning) | 40 min | Run HMM searches, estimate taxonomy, create profiles |
