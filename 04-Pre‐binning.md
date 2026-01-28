@@ -13,6 +13,7 @@ At this stage, we have thousands of contigs that could belong to dozens of diffe
 1. **Single-Copy Core Genes (SCGs):** These are housekeeping genes that typically appear exactly once per genome across most bacteria and archaea. By detecting these genes now, we're setting ourselves up for **quality assessment** after binning. Here's why they're so powerful:
    - **Completeness estimation:** A complete bacterial genome should contain ~100-140 specific SCGs (depending on the marker set). If your bin has 120 out of 139 expected SCGs, it's ~86% complete.
    - **Contamination detection:** Because these genes should appear only once per genome, finding multiple copies suggests your bin contains sequences from more than one organism. If you find 2 copies of the same SCG, your bin is likely contaminated.
+   - Taxonomic classification: The identified SCG sequences will be compared against the Genome Taxonomy Database (GTDB, https://gtdb.ecogenomic.org/), a reference database containing taxonomic classifications for thousands of bacterial and archaeal genomes.
 
 2. **Ribosomal RNA genes (rRNAs):** HMMs can also detect ribosomal genes (16S, 23S, 5S, ... rRNA), which are excellent taxonomic markers. These genes are highly conserved but have just enough variation to distinguish different organisms.
 
