@@ -32,7 +32,21 @@ tree
 
 This will output: 
 ```
+.
+├── assignment
+│   ├── contigs.db
+│   ├── MERGED_PROFILE
+│   │   ├── AUXILIARY-DATA.db
+│   │   ├── PROFILE.db
+│   │   └── RUNLOG.txt
+│   └── MERGED_taxonomy_summary.txt
+└── exercises
+    ├── contigs.db
+    ├── mappedReadsToContigs.bam
+    ├── mappedReadsToContigs.bam.bai
+    └── readDepthPerContig.txt
 
+3 directories, 9 files
 ```
 
 
