@@ -8,9 +8,7 @@ Instead of analyzing just one cave location, you'll now compare three different 
 - **DRC_cave_B** 
 - **DRC_cave_C** 
 
-<img alt="image" src="https://github.com/user-attachments/assets/5cb87d62-466e-4634-847f-ad9f87efe262" />
-
----
+<img alt="image" src="https://github.com/user-attachments/assets/b0782a0e-9f40-45b7-a8b3-e9196ac56980" />
 
 # Interactive interface and settings
 
@@ -32,8 +30,6 @@ This visualization helps you understand:
 - Which taxonomic families dominate the cave microbiome
 - Whether the same families are abundant across all three caves
 - How community composition varies spatially within the cave system
-
----
 
 # Assignment
 
