@@ -21,9 +21,9 @@ anvi-interactive -p MERGED_PROFILE/PROFILE.db -c contigs.db
 
 Instead of one coverage layer, you'll see three coverage layers - one for each cave location (A, B, C). This allows you to directly compare the abundance of each organism across the three sites.
 
-Go back to the `Main` tab and adjust the following settings (don't forget to click `Draw`):
+Go to the `Main` tab and adjust the following settings (don't forget to click `Draw`):
 
-<img width="487" height="269" alt="image" src="https://github.com/user-attachments/assets/3c075d79-c6f8-4f94-849a-026aadd7db85" />
+<img alt="image" src="https://github.com/user-attachments/assets/d5c9cd02-5522-4ec3-bf38-fbbe3ca292a2" />
 
 This displays a proportional barplot of the Ribosomal S6 gene. __Why Ribosomal S6?__ During our `anvi-estimate-scg-taxonomy` step, Anvi'o identified this as the most frequently detected SCG across all contigs, making it the best single marker for estimating community composition. This thus shows you the **relative proportions** of each family across your samples.
 
@@ -62,4 +62,4 @@ Considering the Ribosomal S6 family barplot, which includes medium- and low-qual
 
 ### Question 5
 
-Based on previous findings, hypothesize how the underground river flows through these caves. Sketch a simple flow diagram (A → B → C?, C → A + B?, ...) and explain. Answer in no more than five sentences. 
+Based on previous findings, hypothesize how the underground river flows through these caves. Sketch a simple flow diagram (A → B → C?, C → A → B?, ...) and explain. Answer in no more than five sentences. 
