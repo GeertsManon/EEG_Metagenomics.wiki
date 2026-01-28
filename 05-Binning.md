@@ -161,11 +161,11 @@ Click the `Recalculate / Show Taxonomy for Bins` button in the `Bins` panel.
 
 This will update the taxonomy predictions for your bins based on all the SCGs they contain (not just individual contigs).
 
->**❓ Question 1:** Does the taxonomy and coverage of your bins correspond to what was predicted in `taxonomy_summary.txt`? 
+>**❓ Question 1:** Does the taxonomy and coverage of your bins correspond to what was predicted in `taxonomy_summary.txt`? It is sufficient to zoom in on one organism. 
 > 
 >**❓ Question 2:** What do you notice about the level of taxonomic detail for different bins?  
 >
->**❓ Question 3:** Some bins might be classified to species level (e.g., *Methylomonas koyamae_C*), while others only to genus (e.g., *Flavobacterium*) or even just family. Why do you think this happens?
+>**❓ Question 3:** Why do you think this happens?
 >
 > **💡 Hint:** Think about what the reference database contains.
 >
