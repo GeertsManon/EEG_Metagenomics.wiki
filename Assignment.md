@@ -53,19 +53,16 @@ Expand your previous table:
 
 **💡 Tip:** Explore the `MERGED_taxonomy_summary.txt`, which has been generated for you. 
 
-### Question 3: Presence & abundance patterns
+### Question 3: High-quality genomes
 
-**a)** Are all bins present in all three caves? Any absent from certain locations?
+Which species (represented by a high-quality genome) are present in all three caves? Any absent from certain locations? Any unique species for a certain location?
 
-**b)** Which bins show:
-- **Similar coverage** across all caves (core community)? 
-- **Variable coverage** (location-specific)?
+### Question 4: Ribosomal S6 family barplot
 
-### Question 4: Diversity & cave connectivity
+Using the Ribosomal S6 family barplot (which also contains medium- and low-quality genomes and thus represent a higher diversity compared to only high-quality ones), which cave has the highest diversity? Which has the lowest diversity?
 
-**a)** Using the Ribosomal S6 family barplot:
-- Which cave has the highest diversity?
-- Which has the lowest diversity?
-- Based on previous findings, hypothesize how the underground river flows through these caves. Sketch a simple flow diagram (A → B → C? or C → A + B?) and explain. 
+### Question 5: Cave connectivity
+
+Based on previous findings, hypothesize how the underground river flows through these caves. Sketch a simple flow diagram (A → B → C?, C → A + B?, B → C → A, ...) and explain. 
 
 <img alt="image" src="https://github.com/user-attachments/assets/5cb87d62-466e-4634-847f-ad9f87efe262" />
