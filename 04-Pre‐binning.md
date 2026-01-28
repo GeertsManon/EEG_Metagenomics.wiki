@@ -151,7 +151,7 @@ DRC_Cave_A_Ribosomal_S6_21391   95.5    Bacteria        Pseudomonadota  Gammapro
 ```
 
 This tells us:
-- ✅ Found a ribosomal protein gene on contig 21007
+- ✅ Found a Ribosomal S6 gene on contig 21007
 - ✅ 95.5% similar to known _Methyloglobulus_ species
 - ✅ Very high coverage (62.76) - this is likely a dominant organism in the cave!
 
@@ -159,7 +159,7 @@ This tells us:
 > 
 > **❓ Question 6:** Which organism has the highest coverage (most abundant)?
 >   
-> **❓ Question 7:** Are there any SCGs with 100% identity to known species?
+> **❓ Question 7:** Are there any Ribosomal S6 genes with 100% identity to known species?
 
 
 ## Step 2: Add taxonomy to Profile Database
