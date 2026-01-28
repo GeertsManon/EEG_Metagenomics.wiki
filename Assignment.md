@@ -12,9 +12,10 @@ Instead of analyzing just one cave location, you'll now compare three different 
 
 # Interactive interface and settings
 
-To save time, everything has been done for you in terms of coding. All you need to do is launch the interactive interface:
+To save time, everything has been done for you in terms of coding. All you need to do is go to the correct directory and launch the interactive interface:
 
 ```bash
+cd $VSC_DATA/EEG_metagenomics/assignment
 anvi-interactive -p MERGED_PROFILE/PROFILE.db -c contigs.db
 ```
 
@@ -34,7 +35,7 @@ This visualization helps you understand:
 # Assignment
 
 ### Question 1
-Identify your five previously designated bins in this multi-sample view. 
+Identify your five previously designated bins in this multi-sample view. Add a screenshot of your bin tab. 
 
 ### Question 2
 Expand your previous table:
