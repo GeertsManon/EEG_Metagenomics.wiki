@@ -68,3 +68,4 @@ Expand your previous table:
 - Which has the lowest diversity?
 - Based on previous findings, hypothesize how the underground river flows through these caves. Sketch a simple flow diagram (A → B → C? or C → A + B?) and explain. 
 
+<img alt="image" src="https://github.com/user-attachments/assets/5cb87d62-466e-4634-847f-ad9f87efe262" />
