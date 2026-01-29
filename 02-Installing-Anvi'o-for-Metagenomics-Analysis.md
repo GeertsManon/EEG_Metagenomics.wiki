@@ -19,7 +19,17 @@ For more detailed information or troubleshooting, please consult these official 
 
 🌐 [Anvi'o Website](https://anvio.org/) | 📖 [Anvi'o Tutorials](https://anvio.org/learn/)
 
+# How you'll install
 
+The installation steps differ depending on your working environment. Please follow the appropriate guide for your system:
+
+If you're using the VSC cluster for the course, follow these instructions:
+
+👉 [**Installation Steps for VSC Supercomputer**](https://github.com/GeertsManon/EEG_Metagenomics/wiki/02-Installing-Anvi'o-for-Metagenomics-Analysis#installation-steps-for-working-on-the-supercomputer)
+
+If you prefer to work on your personal Mac (Intel or Apple Silicon):
+
+👉 [**Installation Steps for Mac**](https://github.com/GeertsManon/EEG_Metagenomics/wiki/02-Installing-Anvi'o-for-Metagenomics-Analysis#installation-steps-for-working-on-a-mac-computer)
 
 # Installation steps for working on the supercomputer
 
