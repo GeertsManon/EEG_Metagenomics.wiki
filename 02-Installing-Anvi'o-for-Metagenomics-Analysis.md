@@ -19,7 +19,9 @@ For more detailed information or troubleshooting, please consult these official 
 
 🌐 [Anvi'o Website](https://anvio.org/) | 📖 [Anvi'o Tutorials](https://anvio.org/learn/)
 
-# Installation steps (if working on supercomputer)
+
+
+# Installation steps for working on the supercomputer
 
 **Step 1**: Install Miniconda
 
@@ -142,7 +144,7 @@ Auxiliary data storage .......................: 2
 Workflow configurations ......................: 4                                                                                                                                                                     
 ```
 
-# Installation steps (if working on a Mac)
+# Installation steps for working on a Mac computer
 
 **Step 1**: Install Miniconda
 
@@ -235,7 +237,6 @@ conda install -y -c conda-forge -c bioconda python=3.10 hmmer prodigal diamond n
 To assign taxonomy to our microbial genomes, we need a reference database of known organisms. We'll use the [**Genome Taxonomy Database (GTDB)**](https://gtdb.ecogenomic.org/), which provides standardized taxonomic classifications based on genome phylogeny for bacteria and archaea. This database enables Anvi'o to compare single-copy core genes in your contigs against thousands of reference genomes to predict which organisms are present in your sample.
 
 ```
-module load DIAMOND
 anvi-setup-scg-taxonomy --scgs-taxonomy-data-dir $HOME --num-threads 7
 ```
 
@@ -262,6 +263,7 @@ Auxiliary data storage .......................: 2
 Workflow configurations ......................: 4                                                                                                                                                                     
 ```
 
+# Installation steps for working on a Windows computer
 
 
 # Troubleshooting
