@@ -30,7 +30,7 @@ The installation steps differ depending on your working environment. Due to Open
 
 **Step 1**: Install Miniconda
 
-Download and install Miniconda (a lightweight version of Conda):
+Download and install Miniconda (a lightweight version of conda):
 ```bash
 # Download Miniconda installer
 wget https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh
@@ -61,7 +61,7 @@ bash Miniconda3-latest-Linux-x86_64.sh -b -p /data/leuven/347/vsc34774/miniconda
 
 **Step 2**: Configure your shell
 
-Add Conda to your PATH so you can use it from anywhere:
+Add conda to your PATH so you can use it from anywhere:
 ```bash
 # Edit your bash configuration file
 nano ~/.bashrc
@@ -77,7 +77,7 @@ source ~/.bashrc
 
 **Step 3**: Verify conda installation
 ```bash
-# Check Conda is accessible
+# Check conda is accessible
 which conda
 
 # Check version
@@ -85,7 +85,7 @@ conda --version
 ```
 > ❓ **Question**: What version of conda did you install?
 
-**Step 4**: Accept conda terms of service (if needed)
+**Step 4**: Accept conda Terms of Service (if needed)
 
 If you see an error about Terms of Service when creating environments, run:
 ```bash
@@ -153,7 +153,7 @@ Workflow configurations ......................: 4
 
 **Step 1**: Install Miniconda
 
-Download and install Miniconda (a lightweight version of Conda):
+Download and install Miniconda (a lightweight version of conda):
 ```bash
 # For Intel Macs:
 wget https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-x86_64.sh -O ~/miniconda.sh
@@ -167,7 +167,7 @@ bash ~/miniconda.sh -b -p $HOME/miniconda
 
 **Step 2**: Configure your shell
 
-Add Conda to your PATH so you can use it from anywhere:
+Add conda to your PATH so you can use it from anywhere:
 ```bash
 # First, check which shell you're using
 echo $SHELL
@@ -193,7 +193,7 @@ source ~/.bashrc
 
 **Step 3**: Verify conda installation
 ```bash
-# Check Conda is accessible
+# Check conda is accessible
 which conda
 # Should output: /Users/yourname/miniconda/bin/conda
 
@@ -202,9 +202,9 @@ conda --version
 # Should output something like: conda 24.1.2
 ```
 
-> ❓ **Question**: What version of Conda did you install?
+> ❓ **Question**: What version of conda did you install?
 
-**Step 4**: Accept Conda Terms of Service (if needed)
+**Step 4**: Accept conda Terms of Service (if needed)
 
 If you see an error about Terms of Service when creating environments, run:
 ```bash
