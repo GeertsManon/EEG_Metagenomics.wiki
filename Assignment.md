@@ -15,7 +15,12 @@ Instead of analyzing just one cave location, you'll now compare three different 
 To save time, everything has been done for you in terms of coding. All you need to do is go to the correct directory and launch the interactive interface:
 
 ```bash
+# For the students working on the supercomputer:
 cd $VSC_DATA/EEG_metagenomics/assignment
+
+# For the students working locally:
+cd $HOME/EEG_metagenomics/assignment
+
 anvi-interactive -p MERGED_PROFILE/PROFILE.db -c contigs.db
 ```
 
