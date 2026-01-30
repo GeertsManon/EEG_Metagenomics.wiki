@@ -31,7 +31,11 @@ If you prefer to work on your personal Mac (Intel or Apple Silicon):
 
 👉 [**Installation Steps for Mac**](https://github.com/GeertsManon/EEG_Metagenomics/wiki/02-Installing-Anvi'o-for-Metagenomics-Analysis#installation-steps-for-working-on-a-mac-computer)
 
-# Installation steps for working on the supercomputer
+If you prefer to work on your personal Windows (at your own risk, though ;-) ):
+
+👉 [**Installation Steps for Windows**](https://github.com/GeertsManon/EEG_Metagenomics/wiki/02-Installing-Anvi'o-for-Metagenomics-Analysis#installation-steps-for-working-on-a-mac-computer)
+
+# Installation steps for VSC Supercomputer
 
 **Step 1**: Install Miniconda
 
@@ -154,7 +158,7 @@ Auxiliary data storage .......................: 2
 Workflow configurations ......................: 4                                                                                                                                                                     
 ```
 
-# Installation steps for working on a Mac computer
+# Installation steps for Mac
 
 **Step 1**: Install Miniconda
 
@@ -273,7 +277,7 @@ Auxiliary data storage .......................: 2
 Workflow configurations ......................: 4                                                                                                                                                                     
 ```
 
-# Installation steps for working on a Windows computer
+# Installation steps for Windows
 
 
 # Troubleshooting
