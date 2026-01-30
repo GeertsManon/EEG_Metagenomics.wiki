@@ -151,7 +151,7 @@ Workflow configurations ......................: 4
 
 # Installation steps for Mac
 
-Start by opening your `Terminal`.
+**Step 0**: Start by opening your `Terminal`.
 
 **Step 1**: Install Miniconda
 
