@@ -77,7 +77,7 @@ anvi-profile \
     -i mappedReadsToContigs.bam \
     -c contigs.db \
     -o PROFILE \
-    --num-threads 7 \
+    --num-threads $NUM_THREADS \
     -S DRC_Cave_A \
     --min-contig-length 150 \
     --cluster-contigs
