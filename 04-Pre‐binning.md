@@ -24,10 +24,17 @@ anvi-run-hmms \
 ```
 
 ```
+# For the ones working on the supercomputer:
 anvi-run-scg-taxonomy \
     -c contigs.db \
     --num-threads 7 \
     --scgs-taxonomy-data-dir $VSC_DATA
+
+# For the ones working locally:
+anvi-run-scg-taxonomy \
+    -c contigs.db \
+    --num-threads 7 \
+    --scgs-taxonomy-data-dir $HOME
 ```
 
 Now run: 
