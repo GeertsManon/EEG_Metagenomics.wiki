@@ -17,13 +17,13 @@ At this stage, we have thousands of contigs that could belong to dozens of diffe
 
 _Why do this before binning?_ This pre-exploration gives us valuable context. If we know certain contigs contain ribosomal genes or specific SCGs, we can use that information to guide our manual binning decisions. More importantly, by running the HMM searches now, we ensure that when we create bins later, Anvi'o can immediately calculate completeness and contamination statistics based on the SCG profiles.
 
-```
+```bash
 anvi-run-hmms \
     -c contigs.db \
     --num-threads 7
 ```
 
-```
+```bash
 # For the ones working on the supercomputer:
 anvi-run-scg-taxonomy \
     -c contigs.db \
@@ -38,7 +38,7 @@ anvi-run-scg-taxonomy \
 ```
 
 Now run: 
-```
+```bash
 anvi-display-contigs-stats contigs.db 
 ```
 
