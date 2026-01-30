@@ -3,7 +3,7 @@
 
 The setup steps differ slightly depending on your working environment. Follow the appropriate guide:
 
-   -  👉 [**Working on the VSC Supercomputer**](link)
+   -  👉 [**Working on the VSC Supercomputer**](https://github.com/GeertsManon/EEG_Metagenomics/wiki/03-Setting-up#working-on-the-vsc-supercomputer)
 
    -  👉 [**Working locally (Mac/Windows)**](link)
 
