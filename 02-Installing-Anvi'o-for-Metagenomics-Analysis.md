@@ -59,7 +59,7 @@ Example for user vsc34774:
 bash Miniconda3-latest-Linux-x86_64.sh -b -p /data/leuven/347/vsc34774/miniconda3
 ```
 
-**Step 2**: Configure Your Shell
+**Step 2**: Configure your shell
 
 Add Conda to your PATH so you can use it from anywhere:
 ```bash
@@ -75,7 +75,7 @@ export PATH="${VSC_DATA}/miniconda3/bin:${PATH}"
 source ~/.bashrc
 ```
 
-**Step 3**: Verify Conda Installation
+**Step 3**: Verify conda installation
 ```bash
 # Check Conda is accessible
 which conda
@@ -83,9 +83,9 @@ which conda
 # Check version
 conda --version
 ```
-> ❓ **Question**: What version of Conda did you install?
+> ❓ **Question**: What version of conda did you install?
 
-**Step 4**: Accept Conda Terms of Service (if needed)
+**Step 4**: Accept conda terms of service (if needed)
 
 If you see an error about Terms of Service when creating environments, run:
 ```bash
@@ -93,14 +93,14 @@ conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/ma
 conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r
 ```
 
-**Step 5**: Create Anvi'o Environment
+**Step 5**: Create Anvi'o environment
 
 Create a dedicated environment for Anvi'o with Python 3.10:
 ```bash
 conda create -y --name anvio-9 python=3.10
 ```
 
-**Step 6**: Activate Environment and Install Anvi'o
+**Step 6**: Activate environment and install Anvi'o
 ```bash
 # Activate the new environment
 source activate anvio-9
@@ -126,7 +126,7 @@ module load DIAMOND
 anvi-setup-scg-taxonomy --scgs-taxonomy-data-dir $VSC_DATA --num-threads 7
 ```
 
-**Step 8**: Verify Installation
+**Step 8**: Verify installation
 ```bash
 # Check Anvi'o version
 anvi-interactive --version
@@ -165,7 +165,7 @@ wget https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-arm64.sh -O ~/
 bash ~/miniconda.sh -b -p $HOME/miniconda
 ```
 
-**Step 2**: Configure Your Shell
+**Step 2**: Configure your shell
 
 Add Conda to your PATH so you can use it from anywhere:
 ```bash
@@ -191,9 +191,7 @@ source ~/.zshrc
 source ~/.bashrc
 ```
 
-**💡 Tip:** Most modern Macs (2019+) use **zsh** by default. If `echo $SHELL` shows `/bin/zsh`, use `~/.zshrc`. Older Macs use **bash** and need `~/.bashrc`.
-
-**Step 3**: Verify Conda Installation
+**Step 3**: Verify conda installation
 ```bash
 # Check Conda is accessible
 which conda
@@ -214,14 +212,14 @@ conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/ma
 conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r
 ```
 
-**Step 5**: Create Anvi'o Environment
+**Step 5**: Create Anvi'o environment
 
 Create a dedicated environment for Anvi'o with Python 3.10:
 ```bash
 conda create -y --name anvio-9 python=3.10
 ```
 
-**Step 6**: Activate Environment and Install Anvi'o
+**Step 6**: Activate environment and install Anvi'o
 ```bash
 # Activate the new environment
 source activate anvio-9
@@ -245,7 +243,7 @@ To assign taxonomy to our microbial genomes, we need a reference database of kno
 anvi-setup-scg-taxonomy --scgs-taxonomy-data-dir $HOME --num-threads 7
 ```
 
-**Step 8**: Verify Installation
+**Step 8**: Verify installation
 ```bash
 # Check Anvi'o version
 anvi-interactive --version
