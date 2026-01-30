@@ -21,19 +21,10 @@ For more detailed information or troubleshooting, please consult these official 
 
 # How you'll install
 
-The installation steps differ depending on your working environment. Please follow the appropriate guide for your system:
-
-If you're using the VSC cluster for the course, follow these instructions:
-
-👉 [**Installation Steps for VSC Supercomputer**](https://github.com/GeertsManon/EEG_Metagenomics/wiki/02-Installing-Anvi'o-for-Metagenomics-Analysis#installation-steps-for-vsc-supercomputer)
-
-If you prefer to work on your personal Mac:
-
-👉 [**Installation Steps for Mac**](https://github.com/GeertsManon/EEG_Metagenomics/wiki/02-Installing-Anvi'o-for-Metagenomics-Analysis#installation-steps-for-mac)
-
-If you prefer to work on your personal Windows (at your own risk, though ;-) ):
-
-👉 [**Installation Steps for Windows**](https://github.com/GeertsManon/EEG_Metagenomics/wiki/02-Installing-Anvi'o-for-Metagenomics-Analysis#installation-steps-for-windows)
+The installation steps differ depending on your working environment. Due to OpenOnDemand capacity limitations (~20 concurrent users), we recommend:
+- **Mac users:** work locally on your computer: [**Installation Steps for Mac**](https://github.com/GeertsManon/EEG_Metagenomics/wiki/02-Installing-Anvi'o-for-Metagenomics-Analysis#installation-steps-for-mac)
+- **Windows users:** use the VSC supercomputer [**Installation Steps for VSC Supercomputer**](https://github.com/GeertsManon/EEG_Metagenomics/wiki/02-Installing-Anvi'o-for-Metagenomics-Analysis#installation-steps-for-vsc-supercomputer)
+- **Windows users working locally:** possible via WSL, but installation success is not guaranteed [**Installation Steps for Windows**](https://github.com/GeertsManon/EEG_Metagenomics/wiki/02-Installing-Anvi'o-for-Metagenomics-Analysis#installation-steps-for-windows)
 
 # Installation steps for VSC Supercomputer
 
