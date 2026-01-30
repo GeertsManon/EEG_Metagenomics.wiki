@@ -244,7 +244,7 @@ First, let's determine how many CPU threads your Mac has available:
 sysctl -n hw.ncpu
 ```
 
-**Recommended:** Use `hw.ncpu` value minus 2-3 to leave resources for your system. Fill in: 
+Use `hw.ncpu` value minus 2-3 to leave resources for your system. Fill in and run: 
 
 ```
 NUM_THREADS=xxx
