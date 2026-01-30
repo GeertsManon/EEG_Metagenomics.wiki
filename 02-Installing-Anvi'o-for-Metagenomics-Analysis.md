@@ -25,15 +25,15 @@ The installation steps differ depending on your working environment. Please foll
 
 If you're using the VSC cluster for the course, follow these instructions:
 
-👉 [**Installation Steps for VSC Supercomputer**](https://github.com/GeertsManon/EEG_Metagenomics/wiki/02-Installing-Anvi'o-for-Metagenomics-Analysis#installation-steps-for-working-on-the-supercomputer)
+👉 [**Installation Steps for VSC Supercomputer**](https://github.com/GeertsManon/EEG_Metagenomics/wiki/02-Installing-Anvi'o-for-Metagenomics-Analysis#installation-steps-for-vsc-supercomputer)
 
-If you prefer to work on your personal Mac (Intel or Apple Silicon):
+If you prefer to work on your personal Mac:
 
-👉 [**Installation Steps for Mac**](https://github.com/GeertsManon/EEG_Metagenomics/wiki/02-Installing-Anvi'o-for-Metagenomics-Analysis#installation-steps-for-working-on-a-mac-computer)
+👉 [**Installation Steps for Mac**](https://github.com/GeertsManon/EEG_Metagenomics/wiki/02-Installing-Anvi'o-for-Metagenomics-Analysis#installation-steps-for-mac)
 
 If you prefer to work on your personal Windows (at your own risk, though ;-) ):
 
-👉 [**Installation Steps for Windows**](https://github.com/GeertsManon/EEG_Metagenomics/wiki/02-Installing-Anvi'o-for-Metagenomics-Analysis#installation-steps-for-working-on-a-mac-computer)
+👉 [**Installation Steps for Windows**](https://github.com/GeertsManon/EEG_Metagenomics/wiki/02-Installing-Anvi'o-for-Metagenomics-Analysis#installation-steps-for-windows)
 
 # Installation steps for VSC Supercomputer
 
