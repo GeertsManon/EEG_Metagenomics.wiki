@@ -239,8 +239,20 @@ conda install -y -c conda-forge -c bioconda python=3.10 hmmer prodigal diamond n
 
 To assign taxonomy to our microbial genomes, we need a reference database of known organisms. We'll use the [**Genome Taxonomy Database (GTDB)**](https://gtdb.ecogenomic.org/), which provides standardized taxonomic classifications based on genome phylogeny for bacteria and archaea. This database enables Anvi'o to compare single-copy core genes in your contigs against thousands of reference genomes to predict which organisms are present in your sample.
 
+First, let's determine how many CPU threads your Mac has available:
+```bash
+sysctl -n hw.ncpu
 ```
-anvi-setup-scg-taxonomy --scgs-taxonomy-data-dir $HOME --num-threads 7
+
+**Recommended:** Use `hw.ncpu` value minus 2-3 to leave resources for your system. Fill in: 
+
+```
+NUM_THREADS=xxx
+```
+
+Then run: 
+```
+anvi-setup-scg-taxonomy --scgs-taxonomy-data-dir $HOME --num-threads $NUM_THREADS
 ```
 
 **Step 8**: Verify installation
