@@ -234,7 +234,7 @@ conda create -y --name anvio-9 python=3.10
 **Step 6**: Activate environment and install Anvi'o
 ```bash
 # Activate the new environment
-source activate anvio-9
+conda activate anvio-9
 
 # Install required dependencies
 conda install -y -c conda-forge -c bioconda python=3.10 hmmer prodigal diamond nodejs anaconda::cmake
