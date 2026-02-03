@@ -3,7 +3,9 @@
 This guide will walk you through installing Anvi'o on the VSC (Vlaams Supercomputer Centrum) infrastructure. These instructions are adapted from:
 
 - **VSC documentation:** [Install Miniconda](https://docs.vscentrum.be/compute/software/python_package_management.html#install-miniconda)
-- **Anvi'o official installation guide:** [Installing Anvi'o on Linux](https://anvio.org/install/linux/stable/)
+- **Anvi'o official installation guides:** 
+    - [Installing Anvi'o on Linux](https://anvio.org/install/linux/stable/)
+    - [Installing Anvi'o on Mac OSX](https://anvio.org/install/macos/stable/)
 
 For more detailed information or troubleshooting, please consult these official sources.
 
@@ -151,17 +153,26 @@ Workflow configurations ......................: 4
 
 # Installation steps for Mac
 
-**Step 0**: Start by opening your `Terminal`.
+**Step 0**: Start by opening your `Terminal` and going to your HOME directory: 
+
+```
+cd $HOME
+```
 
 **Step 1**: Install Miniconda
 
-Download and install Miniconda (a lightweight version of conda):
+Download and install Miniconda (a lightweight version of conda). Use `wget` if available, or `curl` if `wget` is not installed on your Mac. Most Macs come with `curl` pre-installed.
+
 ```bash
 # For Intel Macs:
 wget https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-x86_64.sh -O ~/miniconda.sh
+# OR using curl:
+curl -O https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-x86_64.sh -o ~/miniconda.sh
 
 # For Apple Silicon Macs (M1/M2/M3):
 wget https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-arm64.sh -O ~/miniconda.sh
+# OR using curl:
+curl https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-arm64.sh -o ~/miniconda.sh
 
 # Install Miniconda
 bash ~/miniconda.sh -b -p $HOME/miniconda
@@ -201,7 +212,6 @@ which conda
 
 # Check version
 conda --version
-# Should output something like: conda 24.1.2
 ```
 
 > ❓ **Question**: What version of conda did you install?
@@ -226,15 +236,19 @@ conda create -y --name anvio-9 python=3.10
 # Activate the new environment
 source activate anvio-9
 
-# Download Anvi'o v9
+# Install required dependencies
+conda install -y -c conda-forge -c bioconda python=3.10 hmmer prodigal diamond nodejs anaconda::cmake
+
+# Download Anvi'o v9 python source package
 curl -L https://github.com/merenlab/anvio/releases/download/v9/anvio-9.tar.gz \
-    --output $VSC_DATA/anvio-9.tar.gz
+    --output $HOME/anvio-9.tar.gz
+
+# Some packages may require installation with a more up-to-date C compiler on Mac OSX. Hence, please run the following commands first:
+export CC=/usr/bin/clang
+export CXX=/usr/bin/clang++
 
 # Install Anvi'o
-pip install $VSC_DATA/anvio-9.tar.gz
-
-# Install required dependencies
-conda install -y -c conda-forge -c bioconda python=3.10 hmmer prodigal diamond nodejs
+pip install $HOME/anvio-9.tar.gz
 ```
 
 **Step 7**: Download databases
@@ -305,10 +319,17 @@ Workflow configurations ......................: 4
 
 **Still having issues?**
 
+For more detailed information or troubleshooting, please consult these official sources:
+- **Anvi'o official installation guides:** 
+    - [Installing Anvi'o on Linux](https://anvio.org/install/linux/stable/)
+    - [Installing Anvi'o on Mac OSX](https://anvio.org/install/macos/stable/)
+
 If you've tried the solutions above and are still experiencing problems, please contact:
 
 📧 **Manon Geerts:** [manon.geerts@kuleuven.be](mailto:manon.geerts@kuleuven.be)
 
 Please include:
+- Which system you're working on. If you're using a Mac, include information found in `About This Mac`.
 - The exact error message you're seeing
 - Which step you're stuck on
+
