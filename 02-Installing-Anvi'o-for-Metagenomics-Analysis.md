@@ -28,7 +28,7 @@ The installation steps differ depending on your working environment. Due to Open
 - **Windows users:** use the VSC supercomputer [**Installation Steps for VSC Supercomputer**](https://github.com/GeertsManon/EEG_Metagenomics/wiki/02-Installing-Anvi'o-for-Metagenomics-Analysis#installation-steps-for-vsc-supercomputer)
 - **Windows users working locally:** possible via WSL, but installation success is not guaranteed [**Installation Steps for Windows**](https://github.com/GeertsManon/EEG_Metagenomics/wiki/02-Installing-Anvi'o-for-Metagenomics-Analysis#installation-steps-for-windows)
 
-# Installation steps for VSC Supercomputer
+## Installation steps for VSC Supercomputer
 
 **Step 1**: Install Miniconda
 
@@ -151,7 +151,7 @@ Auxiliary data storage .......................: 2
 Workflow configurations ......................: 4                                                                                                                                                                     
 ```
 
-# Installation steps for Mac
+## Installation steps for Mac
 
 **Step 0**: Start by opening your `Terminal` and going to your HOME directory: 
 
@@ -294,7 +294,7 @@ Auxiliary data storage .......................: 2
 Workflow configurations ......................: 4                                                                                                                                                                     
 ```
 
-# Installation steps for Windows
+## Installation steps for Windows
 
 
 # Troubleshooting
