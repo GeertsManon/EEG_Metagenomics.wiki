@@ -6,6 +6,7 @@ This guide will walk you through installing Anvi'o on the VSC (Vlaams Supercompu
 - **Anvi'o official installation guides:** 
     - [Installing Anvi'o on Linux](https://anvio.org/install/linux/stable/)
     - [Installing Anvi'o on Mac OSX](https://anvio.org/install/macos/stable/)
+    - [Installing Anvi'o on Windows](https://anvio.org/install/windows/stable/)
 
 For more detailed information or troubleshooting, please consult these official sources.
 
