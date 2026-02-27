@@ -299,14 +299,20 @@ Workflow configurations ......................: 4
 
 Before installing Miniconda and Anvi'o on your computer, you need to set up the Linux Subsystem for Windows first. You must be running Windows 10 version 2004 or higher. I don't have a Windows computer myself, so I haven't been able to verify whether it works. Fingers crossed! 
 
-**Step 1**: Check if PowerShell is accessible by clicking the Windows icon (bottom-left) and typing 'PowerShell' into the search bar. If you do not have PowerShell installed, follow these instructions to install it: 
+**Step 1**: Check if `Powershell` is accessible by clicking the Windows icon (bottom-left) and typing `Powershell` into the search bar. If you do not have PowerShell installed, follow these instructions to install it: 
 - [Installing Linux Subsystem for Windows](https://learn.microsoft.com/en-us/windows/wsl/install)
 
-**Step 2**: Then, install Miniconda by following these steps:
+Then, open `Powershell` and go to your HOME directory: 
+
+```
+cd $HOME
+```
+
+**Step 2**: Install Miniconda by following these steps:
 - [Installing Miniconda on Windows via PowerShell](https://www.anaconda.com/docs/getting-started/miniconda/install#powershell)
 
 **Step 3**: Verify conda installation
-```bash
+```
 # Check conda is accessible
 which conda
 
@@ -318,12 +324,12 @@ conda --version
 **Step 4**: Create Anvi'o environment
 
 Create a dedicated environment for Anvi'o with Python 3.10:
-```bash
+```
 conda create -y --name anvio-9 python=3.10
 ```
 
 **Step 5**: Activate environment and install Anvi'o
-```bash
+```
 # Activate the new environment
 conda activate anvio-9
 
@@ -340,6 +346,48 @@ pip install $HOME/anvio-9.tar.gz
 
 If you received an error, please go to [Installing Anvi'o on Windows](https://anvio.org/install/windows/stable/)
 
+**Step 6**: Download databases
+
+To assign taxonomy to our microbial genomes, we need a reference database of known organisms. We'll use the [**Genome Taxonomy Database (GTDB)**](https://gtdb.ecogenomic.org/), which provides standardized taxonomic classifications based on genome phylogeny for bacteria and archaea. This database enables Anvi'o to compare single-copy core genes in your contigs against thousands of reference genomes to predict which organisms are present in your sample.
+
+First, let's determine how many CPU threads your Mac has available:
+```
+(Get-CimInstance -ClassName Win32_Processor).NumberOfLogicalProcessors
+```
+
+Use the output value minus 2-3 to leave resources for your system. Fill in and run: 
+
+```
+NUM_THREADS=xxx
+```
+
+Then run: 
+```
+anvi-setup-scg-taxonomy --scgs-taxonomy-data-dir $HOME --num-threads $NUM_THREADS
+```
+
+**Step 7**: Verify installation
+```
+# Check Anvi'o version
+anvi-interactive --version
+```
+
+You should see: 
+```
+Anvi'o .......................................: eunice (v9)                                                                                                                                                           
+Python .......................................: 3.10.19                                                                                                                                                               
+
+Profile database .............................: 40                                                                                                                                                                    
+Contigs database .............................: 24                                                                                                                                                                    
+Pan database .................................: 21                                                                                                                                                                    
+Genome data storage ..........................: 7                                                                                                                                                                     
+Structure database ...........................: 2                                                                                                                                                                     
+Metabolic modules database ...................: 4                                                                                                                                                                     
+tRNA-seq database ............................: 2                                                                                                                                                                     
+Genes database ...............................: 6                                                                                                                                                                     
+Auxiliary data storage .......................: 2                                                                                                                                                                     
+Workflow configurations ......................: 4                                                                                                                                                                     
+```
 
 # Troubleshooting
 
