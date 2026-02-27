@@ -386,7 +386,7 @@ NUM_THREADS=xxx
 
 Then run: 
 ```
-anvi-setup-scg-taxonomy --num-threads $NUM_THREADS
+anvi-setup-scg-taxonomy --scgs-taxonomy-data-dir ~ --num-threads $NUM_THREADS
 ```
 
 **Step 7**: Verify installation
