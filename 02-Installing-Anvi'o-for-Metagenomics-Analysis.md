@@ -1,6 +1,6 @@
 # Introduction
 
-This guide will walk you through installing Anvi'o on the VSC (Vlaams Supercomputer Centrum) infrastructure. These instructions are adapted from:
+This guide will walk you through installing Anvi'o on the VSC (Vlaams Supercomputer Centrum) infrastructure and on your local machine. These instructions are adapted from:
 
 - **VSC documentation:** [Install Miniconda](https://docs.vscentrum.be/compute/software/python_package_management.html#install-miniconda)
 - **Anvi'o official installation guides:** 
@@ -26,8 +26,8 @@ For more detailed information or troubleshooting, please consult these official 
 
 The installation steps differ depending on your working environment. Due to OpenOnDemand capacity limitations (~20 concurrent users), we recommend:
 - **Mac users:** work locally on your computer: [**Installation Steps for Mac**](https://github.com/GeertsManon/EEG_Metagenomics/wiki/02-Installing-Anvi'o-for-Metagenomics-Analysis#installation-steps-for-mac)
-- **Windows users:** use the VSC supercomputer [**Installation Steps for VSC Supercomputer**](https://github.com/GeertsManon/EEG_Metagenomics/wiki/02-Installing-Anvi'o-for-Metagenomics-Analysis#installation-steps-for-vsc-supercomputer)
-- **Windows users working locally:** possible via WSL, but installation success is not guaranteed [**Installation Steps for Windows**](https://github.com/GeertsManon/EEG_Metagenomics/wiki/02-Installing-Anvi'o-for-Metagenomics-Analysis#installation-steps-for-windows)
+- **Windows users:** work locally on your computer: [**Installation Steps for Windows**](https://github.com/GeertsManon/EEG_Metagenomics/wiki/02-Installing-Anvi'o-for-Metagenomics-Analysis#installation-steps-for-windows) 
+- Alternatively, we can work on the VSC supercomputer: [**Installation Steps for VSC Supercomputer**](https://github.com/GeertsManon/EEG_Metagenomics/wiki/02-Installing-Anvi'o-for-Metagenomics-Analysis#installation-steps-for-vsc-supercomputer)
 
 ## Installation steps for VSC Supercomputer
 
@@ -100,7 +100,9 @@ conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r
 
 Create a dedicated environment for Anvi'o with Python 3.10:
 ```bash
-conda create -y --name anvio-9 python=3.10
+conda deactivate
+conda remove -n anvio-9 --all -y
+conda create -y --name anvio-9 python=3.10 pip -c conda-forge
 ```
 
 **Step 6**: Activate environment and install Anvi'o
@@ -162,60 +164,66 @@ cd $HOME
 
 **Step 1**: Install Miniconda
 
-Download and install Miniconda (a lightweight version of conda). Use `wget` if available, or `curl` if `wget` is not installed on your Mac. Most Macs come with `curl` pre-installed.
+First, determine which architecture your Mac is built on: 
 
+```
+sysctl -n machdep.cpu.brand_string
+```
+
+- If the output of this command starts with `Apple M`, download `Miniconda` like this:
 ```bash
-# For Intel Macs:
-wget https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-x86_64.sh -O ~/miniconda.sh
-# OR using curl:
 curl -O https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-x86_64.sh -o ~/miniconda.sh
+```
 
-# For Apple Silicon Macs (M1/M2/M3):
-wget https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-arm64.sh -O ~/miniconda.sh
-# OR using curl:
-curl https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-arm64.sh -o ~/miniconda.sh
+- If the output of this command starts with `Intel`, download `Miniconda` like this:
+```bash
+curl -O https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-x86_64.sh -o ~/miniconda.sh
+```
 
-# Install Miniconda
+And now install: 
+```bash
 bash ~/miniconda.sh -b -p $HOME/miniconda
 ```
 
 **Step 2**: Configure your shell
 
-Add conda to your PATH so you can use it from anywhere:
+Add conda to your PATH so you can use it from anywhere. First, check which shell you're using:
 ```bash
-# First, check which shell you're using
 echo $SHELL
+```
 
-# If output is /bin/zsh (default on macOS Catalina and newer):
+- If the output is `/bin/zsh` (default on macOS Catalina and newer):
+```bash
 nano ~/.zshrc
+```
 
-# If output is /bin/bash (older macOS versions):
+- If the output is `/bin/bash` (older macOS versions):
+```bash
 nano ~/.bashrc
+```
 
-# Add this line at the end:
+Add this line at the end:
+```bash
 export PATH="$HOME/miniconda/bin:$PATH"
+```
 
-# Save and exit (Ctrl+X, then Y, then Enter)
-
-# Reload your configuration
-# For zsh:
+Save and exit (Ctrl+X, then Y, then Enter)
+Reload your configuration: 
+- For zsh:
+```bash
 source ~/.zshrc
+```
 
-# For bash:
+- For bash:
+```bash
 source ~/.bashrc
 ```
 
 **Step 3**: Verify conda installation
 ```bash
-# Check conda is accessible
-which conda
-# Should output: /Users/yourname/miniconda/bin/conda
-
 # Check version
 conda --version
 ```
-
-> ❓ **Question**: What version of conda did you install?
 
 **Step 4**: Accept conda Terms of Service (if needed)
 
@@ -225,11 +233,15 @@ conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/ma
 conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r
 ```
 
+> ❓ **Question**: What version of conda did you install?
+
 **Step 5**: Create Anvi'o environment
 
 Create a dedicated environment for Anvi'o with Python 3.10:
 ```bash
-conda create -y --name anvio-9 python=3.10
+conda deactivate
+conda remove -n anvio-9 --all -y
+conda create -y --name anvio-9 python=3.10 pip -c conda-forge
 ```
 
 **Step 6**: Activate environment and install Anvi'o
@@ -297,9 +309,9 @@ Workflow configurations ......................: 4
 
 ## Installation steps for Windows
 
-Before installing Miniconda and Anvi'o on your computer, you need to set up the Linux Subsystem for Windows first. You must be running Windows 10 version 2004 or higher. I don't have a Windows computer myself, so I haven't been able to verify whether it works. Fingers crossed! 
+Before installing Miniconda and Anvi'o on your computer, you need to set up the Linux Subsystem for Windows first. You must be running Windows 10 version 2004 or higher. 
 
-**Step 1**: Check if `Powershell` is accessible by clicking the Windows icon (bottom-left) and typing `Powershell` into the search bar. If you do not have PowerShell installed, follow these instructions to install it: 
+**Step 1**: Check if `Powershell` is accessible by clicking the Windows icon (bottom-left) and typing `Powershell` into the search bar. If you do not have `Powershell` installed, follow these instructions to install it: 
 - [Installing Linux Subsystem for Windows](https://learn.microsoft.com/en-us/windows/wsl/install)
 
 Then, open `Powershell` and go to your HOME directory: 
@@ -308,14 +320,20 @@ Then, open `Powershell` and go to your HOME directory:
 cd $HOME
 ```
 
-**Step 2**: Install Miniconda by following these steps:
+**Step 2**: Install Miniconda:
+```
+Invoke-WebRequest -Uri "https://repo.anaconda.com/miniconda/Miniconda3-latest-Windows-x86_64.exe" -OutFile ".\miniconda.exe"
+Start-Process -FilePath ".\miniconda.exe" -ArgumentList "/S" -Wait
+del .\miniconda.exe
+```
+
+After installing, open `Anaconda Powershell Prompt` by clicking the Windows icon (bottom-left) and typing `Anaconda Powershell Prompt` into the search bar to use Miniconda.
+
+For more details, 
 - [Installing Miniconda on Windows via PowerShell](https://www.anaconda.com/docs/getting-started/miniconda/install#powershell)
 
 **Step 3**: Verify conda installation
 ```
-# Check conda is accessible
-which conda
-
 # Check version
 conda --version
 ```
@@ -325,7 +343,9 @@ conda --version
 
 Create a dedicated environment for Anvi'o with Python 3.10:
 ```
-conda create -y --name anvio-9 python=3.10
+conda deactivate
+conda remove -n anvio-9 --all -y
+conda create -y --name anvio-9 python=3.10 pip -c conda-forge
 ```
 
 **Step 5**: Activate environment and install Anvi'o
@@ -338,10 +358,10 @@ conda install -y -c conda-forge -c bioconda python=3.10 hmmer prodigal diamond n
 
 # Download Anvi'o v9 python source package
 curl -L https://github.com/merenlab/anvio/releases/download/v9/anvio-9.tar.gz \
-    --output $HOME/anvio-9.tar.gz
+    --output anvio-9.tar.gz
 
 # Install Anvi'o
-pip install $HOME/anvio-9.tar.gz
+pip install anvio-9.tar.gz
 ```
 
 If you received an error, please go to [Installing Anvi'o on Windows](https://anvio.org/install/windows/stable/)
