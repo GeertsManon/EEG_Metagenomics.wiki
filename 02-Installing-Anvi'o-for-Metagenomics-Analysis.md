@@ -2,7 +2,9 @@
 
 This guide will walk you through installing Anvi'o on the VSC (Vlaams Supercomputer Centrum) infrastructure and on your local machine. These instructions are adapted from:
 
-- **VSC documentation:** [Install Miniconda](https://docs.vscentrum.be/compute/software/python_package_management.html#install-miniconda)
+- **Miniconda installation**:
+    - [Install Miniconda locally](https://www.anaconda.com/docs/getting-started/miniconda/install)
+    - [Install Miniconda on the VSC](https://docs.vscentrum.be/compute/software/python_package_management.html#install-miniconda)
 - **Anvi'o official installation guides:** 
     - [Installing Anvi'o on Linux](https://anvio.org/install/linux/stable/)
     - [Installing Anvi'o on Mac OSX](https://anvio.org/install/macos/stable/)
@@ -172,7 +174,7 @@ sysctl -n machdep.cpu.brand_string
 
 - If the output of this command starts with `Apple M`, download `Miniconda` like this:
 ```bash
-curl -O https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-x86_64.sh -o ~/miniconda.sh
+curl -O https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-arm64.sh -o ~/miniconda.sh
 ```
 
 - If the output of this command starts with `Intel`, download `Miniconda` like this:
@@ -208,6 +210,8 @@ export PATH="$HOME/miniconda/bin:$PATH"
 ```
 
 Save and exit (Ctrl+X, then Y, then Enter)
+
+
 Reload your configuration: 
 - For zsh:
 ```bash
@@ -370,20 +374,19 @@ If you received an error, please go to [Installing Anvi'o on Windows](https://an
 
 To assign taxonomy to our microbial genomes, we need a reference database of known organisms. We'll use the [**Genome Taxonomy Database (GTDB)**](https://gtdb.ecogenomic.org/), which provides standardized taxonomic classifications based on genome phylogeny for bacteria and archaea. This database enables Anvi'o to compare single-copy core genes in your contigs against thousands of reference genomes to predict which organisms are present in your sample.
 
-First, let's determine how many CPU threads your Mac has available:
+First, let's determine how many CPU threads your Windows computer has available:
 ```
 (Get-CimInstance -ClassName Win32_Processor).NumberOfLogicalProcessors
 ```
 
 Use the output value minus 2-3 to leave resources for your system. Fill in and run: 
-
 ```
 NUM_THREADS=xxx
 ```
 
 Then run: 
 ```
-anvi-setup-scg-taxonomy --scgs-taxonomy-data-dir $HOME --num-threads $NUM_THREADS
+anvi-setup-scg-taxonomy --num-threads $NUM_THREADS
 ```
 
 **Step 7**: Verify installation
