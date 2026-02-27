@@ -226,10 +226,11 @@ AVAILABLE HMM SOURCES
 
 ## Set up your environment
 
+Windows users, please open `Anaconda Powershell Prompt`. Mac users, please open your `Terminal`.
 Create a new directory for today's sessions and navigate into it:
 
 ```
-cd $HOME
+cd ~
 mkdir EEG_metagenomics
 cd EEG_metagenomics
 ```
@@ -246,7 +247,7 @@ You'll be working with real cave microbiome data from the Democratic Republic of
 All course data is available on Toledo. Download it and save it in the `EEG_metagenomics` directory you just created. To find out the full path of that directory, type: 
 
 ```
-echo $HOME/EEG_metagenomics
+echo ~/EEG_metagenomics
 ```
 
 Verify the copy:
