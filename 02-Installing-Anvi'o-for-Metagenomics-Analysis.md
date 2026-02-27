@@ -299,13 +299,46 @@ Workflow configurations ......................: 4
 
 Before installing Miniconda and Anvi'o on your computer, you need to set up the Linux Subsystem for Windows first. You must be running Windows 10 version 2004 or higher. I don't have a Windows computer myself, so I haven't been able to verify whether it works. Fingers crossed! 
 
-Check if PowerShell is accessible by clicking the Windows icon (bottom-left) and typing 'PowerShell' into the search bar. If you do not have PowerShell installed, follow these instructions to install it: 
+**Step 1**: Check if PowerShell is accessible by clicking the Windows icon (bottom-left) and typing 'PowerShell' into the search bar. If you do not have PowerShell installed, follow these instructions to install it: 
 - [Installing Linux Subsystem for Windows](https://learn.microsoft.com/en-us/windows/wsl/install)
 
-Then, follow these steps:
-- [Installing Miniconda on Windows](https://www.anaconda.com/docs/getting-started/miniconda/install#powershell)
-- [Installing Anvi'o on Windows](https://anvio.org/install/windows/stable/)
+**Step 2**: Then, install Miniconda by following these steps:
+- [Installing Miniconda on Windows via PowerShell](https://www.anaconda.com/docs/getting-started/miniconda/install#powershell)
 
+**Step 3**: Verify conda installation
+```bash
+# Check conda is accessible
+which conda
+
+# Check version
+conda --version
+```
+> ❓ **Question**: What version of conda did you install?
+
+**Step 4**: Create Anvi'o environment
+
+Create a dedicated environment for Anvi'o with Python 3.10:
+```bash
+conda create -y --name anvio-9 python=3.10
+```
+
+**Step 5**: Activate environment and install Anvi'o
+```bash
+# Activate the new environment
+conda activate anvio-9
+
+# Install required dependencies
+conda install -y -c conda-forge -c bioconda python=3.10 hmmer prodigal diamond nodejs anaconda::cmake
+
+# Download Anvi'o v9 python source package
+curl -L https://github.com/merenlab/anvio/releases/download/v9/anvio-9.tar.gz \
+    --output $HOME/anvio-9.tar.gz
+
+# Install Anvi'o
+pip install $HOME/anvio-9.tar.gz
+```
+
+If you received an error, please go to [Installing Anvi'o on Windows](https://anvio.org/install/windows/stable/)
 
 
 # Troubleshooting
