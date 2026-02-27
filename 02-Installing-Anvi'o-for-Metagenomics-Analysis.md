@@ -299,8 +299,10 @@ Workflow configurations ......................: 4
 
 Before installing Miniconda and Anvi'o on your computer, you need to set up the Linux Subsystem for Windows first. You must be running Windows 10 version 2004 or higher. I don't have a Windows computer myself, so I haven't been able to verify whether it works. Fingers crossed! 
 
-Follow the detailed steps in the provided links:
+Check whether you have access to PowerShell. If not: 
 - [Installing Linux Subsystem for Windows](https://learn.microsoft.com/en-us/windows/wsl/install)
+
+Then, follow these steps:
 - [Installing Miniconda on Windows](https://www.anaconda.com/docs/getting-started/miniconda/install#powershell)
 - [Installing Anvi'o on Windows](https://anvio.org/install/windows/stable/)
 
