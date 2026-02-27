@@ -391,30 +391,11 @@ Workflow configurations ......................: 4
 
 # Troubleshooting
 
-**Problem:** `conda: command not found`
-
-**Solution:** Make sure you ran `source ~/.bashrc` or open a new terminal
-
----
-
-**Problem:** Terms of Service error
-
-**Solution:** Run the `conda tos accept` commands from Step 4
-
----
-
-**Problem:** Installation fails
-
-**Solution:** Check you have enough space in `$VSC_DATA`. You can do this by typing `myquota`.
-
----
-
-**Still having issues?**
-
 For more detailed information or troubleshooting, please consult these official sources:
 - **Anvi'o official installation guides:** 
     - [Installing Anvi'o on Linux](https://anvio.org/install/linux/stable/)
     - [Installing Anvi'o on Mac OSX](https://anvio.org/install/macos/stable/)
+    - [Installing Anvi'o on Windows](https://anvio.org/install/windows/stable/)
 
 If you've tried the solutions above and are still experiencing problems, please contact:
 
