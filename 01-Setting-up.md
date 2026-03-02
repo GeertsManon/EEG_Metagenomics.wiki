@@ -2,12 +2,20 @@
 
 Before we can do anything, we need to connect to the KU Leuven HPC cluster. Open your `Terminal` (Mac/Linux) or `PowerShell` (Windows) and SSH into the login node. You will be prompted to open a firewall verification link in your browser — this is normal and required to whitelist your IP address.
 
-<img alt="image" src="https://github.com/user-attachments/assets/e3e0084c-6ac2-4f4c-8af2-d0ac31de8a93" />
+Be sure to update XXXXX with your own HPC username: 
+```
+ssh vscXXXXX@login-genius.hpc.kuleuven.be
+```
 
+<img alt="image" src="https://github.com/user-attachments/assets/6aed3287-4f2a-4e81-8b34-27098b962067" />
 
 ## Step 2: Request an interactive session
 
 The login node is a shared environment — it's not meant for heavy computation. We need to request a dedicated compute node to safely run our analyses. The command below asks SLURM (the job scheduler) to allocate resources for us:
+
+```
+srun -A lp_edu_eeg_2026 -M genius --cpus-per-task=8 --time=3:00:00 --pty bash -l
+```
 
 <img alt="image" src="https://github.com/user-attachments/assets/f3c32592-6e27-4e9f-b5c5-f1e9e7f6b606" />
 
@@ -39,6 +47,7 @@ You'll be working with real cave microbiome data from the Democratic Republic of
 Create a new directory for today's sessions and navigate into it:
 
 ```
+cd $VSC_DATA
 mkdir EEG_metagenomics
 cd EEG_metagenomics
 ```
