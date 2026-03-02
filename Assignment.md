@@ -10,21 +10,23 @@ Instead of analyzing just one cave location, you'll now compare three different 
 
 <img alt="image" src="https://github.com/user-attachments/assets/b0782a0e-9f40-45b7-a8b3-e9196ac56980" />
 
-# Interactive interface and settings
+# Interactive interface
 
 To save time, everything has been done for you in terms of coding. All you need to do is go to the correct directory and launch the interactive interface:
 
 ```bash
-# For the students working on the supercomputer:
 cd $VSC_DATA/EEG_metagenomics/assignment
 
 anvi-interactive -p MERGED_PROFILE/PROFILE.db -c contigs.db
 ```
 
-Then, open your web browser using the url (`http://localhost:8080`) depicted on your screen:
+Then, open your web browser and navigate to the URL (`http://localhost:8080`) shown on your screen.
 
 <img alt="image" src="https://github.com/user-attachments/assets/ea922a34-9789-46fd-a0c3-567033388ee0" />
  
+If you need to create a new nested SSH tunnel, please follow the exact steps as described [here](https://github.com/GeertsManon/EEG_Metagenomics/wiki/04-Pre%E2%80%90binning#create-a-nested-ssh-tunnel)
+
+# Settings
 
 Instead of one coverage layer, you'll see three coverage layers - one for each cave location (A, B, C). This allows you to directly compare the abundance of each organism across the three sites.
 
@@ -69,4 +71,4 @@ Considering the Ribosomal S6 family barplot, which includes medium- and low-qual
 
 ### Question 5
 
-Based on previous findings, hypothesize how the underground river flows through these caves. Sketch a simple flow diagram (A → B → C?, C → A → B?, ...) and explain. Answer in no more than five sentences. 
+Based on previous findings, hypothesize how the underground river flows through these caves. Sketch a simple flow diagram (A → B and A → C or C → B and C → A) and explain. Answer in no more than five sentences. 
