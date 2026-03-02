@@ -26,7 +26,7 @@ anvi-run-hmms \
 ```
 
 ```bash
-# The following command will take a few minutes:
+# The following command will take ~2.5 minutes:
 anvi-run-scg-taxonomy \
     -c contigs.db \
     --num-threads 8 \
