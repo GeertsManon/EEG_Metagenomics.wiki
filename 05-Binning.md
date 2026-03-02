@@ -23,10 +23,14 @@ anvi-interactive -p PROFILE/PROFILE.db -c contigs.db
 **What this does:**
 
 It will open an interactive session based on different layers of information:
-- `-p PROFILE/PROFILE.db`: Your profile database (coverage information, sequence composition, clustering information)
-- `-c contigs.db`: Your contigs database (sequences, genes, annotations, taxonomy)
+- **`-p PROFILE/PROFILE.db`**: Your profile database (coverage information, sequence composition, clustering information)
+- **`-c contigs.db`**: Your contigs database (sequences, genes, annotations, taxonomy)
 
-And now, click `Draw`.
+Remember that you have a nested SSH tunnel active (assuming you didn't close your Terminal or PowerShell window on your local machine). To access Anvi'o's web page, simply copy the address (`http://localhost:8080`) into your local web browser:
+
+<img alt="image" src="https://github.com/user-attachments/assets/308e894b-c2ab-42ca-a3f9-d49fc8b0b1f3" />
+
+In the web browser, click `Draw`.
 
 <img alt="image" src="https://github.com/user-attachments/assets/4b8cdfb4-b74a-47e3-b216-86d1121a0cc6" />
 
@@ -166,7 +170,7 @@ This will update the taxonomy predictions for your bins based on all the SCGs th
 
 Click on `Store bin selection` and then `Store`.
 
-Create a summary of your stored bins:  
+Now go back to the cluster and type `CTRL+C`. Then, create a summary of your stored bins:  
 
 ```
 anvi-summarize -p PROFILE/PROFILE.db \
