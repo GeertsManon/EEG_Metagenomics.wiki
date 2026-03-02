@@ -132,7 +132,7 @@ This means you've successfully reconstructed a near-complete, uncontaminated gen
 
 Great work on your first bin! Now, let's continue and reconstruct more genomes from this cave sample.
 
-## Step 1: Find 5 high-quality bacterial Bins
+## Step 1: Find 5 high-quality bacterial bins
 
 For this practical session, **focus on identifying 5 high-quality prokaryotic bins**. 
 
