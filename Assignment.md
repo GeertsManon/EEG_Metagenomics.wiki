@@ -18,11 +18,13 @@ To save time, everything has been done for you in terms of coding. All you need 
 # For the students working on the supercomputer:
 cd $VSC_DATA/EEG_metagenomics/assignment
 
-# For the students working locally:
-cd $HOME/EEG_metagenomics/assignment
-
 anvi-interactive -p MERGED_PROFILE/PROFILE.db -c contigs.db
 ```
+
+Then, open your web browser using the url (`http://localhost:8080`) depicted on your screen:
+
+<img alt="image" src="https://github.com/user-attachments/assets/ea922a34-9789-46fd-a0c3-567033388ee0" />
+ 
 
 Instead of one coverage layer, you'll see three coverage layers - one for each cave location (A, B, C). This allows you to directly compare the abundance of each organism across the three sites.
 
