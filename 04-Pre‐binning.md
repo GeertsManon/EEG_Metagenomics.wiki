@@ -17,38 +17,20 @@ At this stage, we have thousands of contigs that could belong to dozens of diffe
 
 _Why do this before binning?_ This pre-exploration gives us valuable context. If we know certain contigs contain ribosomal genes or specific SCGs, we can use that information to guide our manual binning decisions. More importantly, by running the HMM searches now, we ensure that when we create bins later, Anvi'o can immediately calculate completeness and contamination statistics based on the SCG profiles.
 
-```bash
-# For the ones working on Mac:
-#    Let's determine how many CPU threads your Mac has available:
-sysctl -n hw.ncpu
-#    Use `hw.ncpu` value minus 2-3 to leave resources for your system. Fill in and run: 
-NUM_THREADS=xxx
-
-# For the ones working on the supercomputer:
-#    Depending on the number of cores ask via OpenOnDemand, fill in and run:
-NUM_THREADS=xxx
-
-```
-
 
 ```bash
+# The following command should only take about 30s:
 anvi-run-hmms \
     -c contigs.db \
-    --num-threads $NUM_THREADS
+    --num-threads 8
 ```
 
 ```bash
-# For the ones working on the supercomputer:
+# The following command will take a few minutes:
 anvi-run-scg-taxonomy \
     -c contigs.db \
-    --num-threads $NUM_THREADS \
+    --num-threads 8 \
     --scgs-taxonomy-data-dir $VSC_DATA
-
-# For the ones working locally:
-anvi-run-scg-taxonomy \
-    -c contigs.db \
-    --num-threads $NUM_THREADS \
-    --scgs-taxonomy-data-dir $HOME
 ```
 
 Now run: 
