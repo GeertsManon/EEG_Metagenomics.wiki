@@ -10,13 +10,13 @@
 
 - **`srun`** — SLURM command to submit and run an interactive job on the cluster
 
-- **`-A lp_edu_eeg_2026`** — account/allocation to charge the compute time to; in this case the course allocation for EEG 2026 (**`-A`is the same as  **`--account`)**
+- **`-A lp_edu_eeg_2026`** — account/allocation to charge the compute time to; in this case the course allocation for EEG 2026 (**`-A` is the same as  **`--account`)**
 
-- **`-M genius`** — specifies the cluster to run on; Genius is one of KU Leuven's Tier-2 clusters (**`-M` same as **`--cluster`**)
+- **`-M genius`** — specifies the cluster to run on; Genius is one of KU Leuven's Tier-2 clusters (**`-M` is the same as **`--cluster`**)
 
 - **`--cpus-per-task=8`** — request 8 CPU threads for your session
 
-- **`--time=3:00:00`** — maximum walltime of 3 hours; the job will be killed after this regardless of what's running
+- **`--time=3:00:00`** — maximum walltime of 3 hours; the job will be killed after this, regardless of what's running
 
 - **`--pty`** — allocate a pseudo-terminal, needed for interactive sessions
 
