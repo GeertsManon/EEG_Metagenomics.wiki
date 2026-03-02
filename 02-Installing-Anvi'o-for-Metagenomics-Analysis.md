@@ -123,6 +123,7 @@ module load DIAMOND
 To assign taxonomy to our microbial genomes, we need a reference database of known organisms. We'll use the [**Genome Taxonomy Database (GTDB)**](https://gtdb.ecogenomic.org/), which provides standardized taxonomic classifications based on genome phylogeny for bacteria and archaea. This database enables Anvi'o to compare single-copy core genes in your contigs against thousands of reference genomes to predict which organisms are present in your sample.
 
 ```
+# The following command should only take a few seconds:
 anvi-setup-scg-taxonomy --scgs-taxonomy-data-dir $VSC_DATA --num-threads 8
 ```
 
