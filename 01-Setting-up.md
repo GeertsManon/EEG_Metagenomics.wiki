@@ -14,6 +14,7 @@ ssh vscXXXXX@login-genius.hpc.kuleuven.be
 The login node is a shared environment — it's not meant for heavy computation. We need to request a dedicated compute node to safely run our analyses. The command below asks SLURM (the job scheduler) to allocate resources for us:
 
 ```
+cd $VSC_DATA
 srun -A lp_edu_eeg_2026 -M genius --cpus-per-task=8 --time=3:00:00 --pty bash -l
 ```
 
@@ -47,7 +48,6 @@ You'll be working with real cave microbiome data from the Democratic Republic of
 Create a new directory for today's sessions and navigate into it:
 
 ```
-cd $VSC_DATA
 mkdir EEG_metagenomics
 cd EEG_metagenomics
 ```
