@@ -33,9 +33,43 @@ anvi-run-scg-taxonomy \
     --scgs-taxonomy-data-dir $VSC_DATA
 ```
 
-Now run: 
+# Create a nested SSH tunnel
+
+So far, all our computations have been running on the VSC cluster — but the cluster doesn't have a screen (or a Graphical User Interface, GUI). To actually visualize the results (anvi'o opens an interactive web page), we need to bridge the gap between the remote compute node and your local browser. We do this with a **nested SSH tunnel**: a chain of connections that routes traffic from your laptop → login node → compute node, making it appear as if the anvi'o web server is running locally on your machine.
+
+**Step 1:** First, start the anvi'o visualization on the **_compute node_**:
+
 ```bash
 anvi-display-contigs-stats contigs.db 
+```
+
+This will output: 
+
+<img alt="image" src="https://github.com/user-attachments/assets/2c134299-ac35-4f00-a525-01576271d32e" />
+
+**Step 2:** Now open a new `Terminal` window (Mac/Linux) or `PowerShell` (Windows) on your **_local computer_** — do not close the terminal where anvi'o is running. We will use this new window to set up the SSH tunnel that connects **_your browser_** to the **_cluster_**.
+
+**Step 3:** Build the first part of the tunnel by running: 
+```bash
+ssh -L 8080:localhost:8080 vscXXXXX@login.hpc.kuleuven.be
+```
+
+Replace vscXXXXX with your personal VSC username (described in Step 2).
+You will be prompted to open a firewall verification link in your browser.
+
+**Step 4:** On the login node (in that same terminal, after authentication), run:
+```bash
+ssh -L 8080:localhost:8080 rXXiXXnXX
+```
+
+Replace `rXXiXXnXX` with your compute node name (described in Step 2 — check your prompt, e.g. `vscXXXXX@r25i13n03`).
+
+<img alt="image" src="https://github.com/user-attachments/assets/07eba9f3-d099-48d3-9a09-d9e59d4fe175" />
+
+You now have a tunnel: **local laptop → login node → compute node**. Whenever anvi'o starts a web server, you can open it in your local browser at:
+
+```
+http://localhost:8080
 ```
 
 > ❓ **Question 1:** Which archaeal SCG or ribosomal gene is most frequently found, and how many times across all contigs? And for bacteria?
@@ -45,6 +79,8 @@ anvi-display-contigs-stats contigs.db
 > ❓ **Question 2:** How many times are bacterial and archaeal SecY proteins found across all contigs? Are any protist SecY proteins identified?
 >
 > ❓ **Question 3:** What is the estimated number of genomes per domain in this dataset? 
+
+**Step 5:** Keep your Terminal/PowerShell running on your **_local machine_** open! On the **_cluster_**, type `CTRL+C` to be able to continue the exercise. 
 
 # Creating the Profile Database
 
@@ -59,7 +95,7 @@ anvi-profile \
     -i mappedReadsToContigs.bam \
     -c contigs.db \
     -o PROFILE \
-    --num-threads $NUM_THREADS \
+    --num-threads 8 \
     -S DRC_Cave_A \
     --min-contig-length 150 \
     --cluster-contigs
@@ -67,12 +103,12 @@ anvi-profile \
 
 **What this does:**
 
-- `-i mappedReadsToContigs.bam`: Input BAM file containing read alignments
-- `-c contigs.db`: Links to your contigs database (so it knows which contigs these reads map to)
-- `-o PROFILE`: Output directory where the profile database will be saved
-- `-S DRC_Cave_A`: Sample name (this will appear in the interface)
-- `--min-contig-length 150`: Ignore very short contigs (< 150 bp) that are unreliable for binning
-- `--cluster-contigs`: Automatically perform an initial hierarchical clustering of contigs based on their sequence composition and coverage
+- **`-i mappedReadsToContigs.bam`**: Input BAM file containing read alignments
+- **`-c contigs.db`**: Links to your contigs database (so it knows which contigs these reads map to)
+- **`-o PROFILE`**: Output directory where the profile database will be saved
+- **`-S DRC_Cave_A`**: Sample name (this will appear in the interface)
+- **`--min-contig-length 150`**: Ignore very short contigs (< 150 bp) that are unreliable for binning
+- **`--cluster-contigs`**: Automatically perform an initial hierarchical clustering of contigs based on their sequence composition and coverage
 
 **What gets calculated:**
 
@@ -106,11 +142,11 @@ anvi-estimate-scg-taxonomy -c contigs.db \
 
 **What this does:**
 
-- `-c contigs.db`: Your contigs database (contains the SCGs identified by `anvi-run-hmms`)
-- `-p PROFILE/PROFILE.db`: Your profile database (contains coverage information)
-- `--metagenome-mode`: Tells Anvi'o to expect multiple organisms in the sample (as opposed to a single isolate genome). This mode analyzes each contig independently rather than assuming that everything belongs to a single organism.
-- `--output-file taxonomy_summary.txt`: Saves the taxonomic predictions to a file for inspection
-- `--compute-scg-coverages`: Calculate the coverage of each SCG across the sample. This helps determine which taxonomic groups are more abundant - if certain SCGs have high coverage, that organism is likely more prevalent in your cave sample.
+- **`-c contigs.db`**: Your contigs database (contains the SCGs identified by `anvi-run-hmms`)
+- **`-p PROFILE/PROFILE.db`**: Your profile database (contains coverage information)
+- **`--metagenome-mode`**: Tells Anvi'o to expect multiple organisms in the sample (as opposed to a single isolate genome). This mode analyzes each contig independently rather than assuming that everything belongs to a single organism.
+- **`--output-file taxonomy_summary.txt`**: Saves the taxonomic predictions to a file for inspection
+- **`--compute-scg-coverages`**: Calculate the coverage of each SCG across the sample. This helps determine which taxonomic groups are more abundant - if certain SCGs have high coverage, that organism is likely more prevalent in your cave sample.
 
 **What gets calculated:**
 
