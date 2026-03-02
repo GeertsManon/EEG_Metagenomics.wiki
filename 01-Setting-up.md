@@ -30,11 +30,18 @@ The login node is a shared environment — it's not meant for heavy computation.
 
 Once SLURM grants your request, you will be automatically moved from the login node to your assigned compute node. You can verify this by checking that your prompt changes (e.g. from `tier2-p-login-2` to something like `r25i13n03`).
 
-## Step 3: Copy the data to your folder
+## Step 3: Get the data
 
 Now that we have a compute node, we need to get the course data into your personal space before we can start the analysis.
 
 You'll be working with real cave microbiome data from the Democratic Republic of Congo, specifically the metagenomic sequencing of the **DRC_cave_A** sample. When you begin the practical, you'll have access to several key files, prepared for you to complete today's session.  
+
+Create a new directory for today's sessions and navigate into it:
+
+```
+mkdir EEG_metagenomics
+cd EEG_metagenomics
+```
 
 All course data is available on the supercomputer. Simply copy the folders to your current directory:
 
