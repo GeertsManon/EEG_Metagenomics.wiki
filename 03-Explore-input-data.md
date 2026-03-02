@@ -1,8 +1,18 @@
+# Introduction 
+
 Understanding your input data is essential for interpreting the results in Anvi'o, so let's explore these files first before diving into Anvi'o. Go to the folder `exercises`: 
 
 ```
 cd exercises
 ```
+
+We will be working with four different input files, each providing a different layer of information about our metagenomic sample. Together, they form the foundation for binning and downstream analysis in Anvi'o: 
+- an assembly file containing the reconstructed contigs 
+- a mapping file recording how reads align to those contigs 
+- a read depth summary file
+- a contigs database that organizes everything in a structured format
+
+# Input data 
 
 ### 1. Assembly
 
