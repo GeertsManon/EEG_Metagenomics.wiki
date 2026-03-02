@@ -32,4 +32,38 @@ Once SLURM grants your request, you will be automatically moved from the login n
 
 ## Step 3: Copy the data to your folder
 
-Now that we have a compute node, we need to get the course data into your personal scratch space before we can start the analysis.
+Now that we have a compute node, we need to get the course data into your personal space before we can start the analysis.
+
+You'll be working with real cave microbiome data from the Democratic Republic of Congo, specifically the metagenomic sequencing of the **DRC_cave_A** sample. When you begin the practical, you'll have access to several key files, prepared for you to complete today's session.  
+
+All course data is available on the supercomputer. Simply copy the folders to your current directory:
+
+```
+cp -r /data/leuven/347/vsc34774/EEG_metagenomics/exercises .
+cp -r /data/leuven/347/vsc34774/EEG_metagenomics/assignment .
+```
+
+Verify the copy:
+```
+tree
+```
+
+This will output: 
+```
+.
+├── assignment
+│   ├── contigs.db
+│   ├── MERGED_PROFILE
+│   │   ├── AUXILIARY-DATA.db
+│   │   ├── PROFILE.db
+│   │   └── RUNLOG.txt
+│   └── MERGED_taxonomy_summary.txt
+└── exercises
+    ├── contigs.db
+    ├── contigs.fasta
+    ├── mappedReadsToContigs.bam
+    ├── mappedReadsToContigs.bam.bai
+    └── readDepthPerContig.txt
+
+3 directories, 10 files
+```
