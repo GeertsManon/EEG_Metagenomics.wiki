@@ -152,13 +152,7 @@ Workflow configurations ......................: 4
 
 # Troubleshooting
 
-For more detailed information or troubleshooting, please consult these official sources:
-- **Anvi'o official installation guides:** 
-    - [Installing Anvi'o on Linux](https://anvio.org/install/linux/stable/)
-    - [Installing Anvi'o on Mac OSX](https://anvio.org/install/macos/stable/)
-    - [Installing Anvi'o on Windows](https://anvio.org/install/windows/stable/)
-
-If you've tried the solutions above and are still experiencing problems, please contact:
+If you are experiencing problems, please contact:
 
 📧 **Manon Geerts:** [manon.geerts@kuleuven.be](mailto:manon.geerts@kuleuven.be)
 
