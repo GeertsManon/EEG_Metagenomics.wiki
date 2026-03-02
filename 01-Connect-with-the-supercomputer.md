@@ -1,9 +1,13 @@
 ## Step 1: Connect to the supercomputer
 
+Before we can do anything, we need to connect to the KU Leuven HPC cluster. Open your `Terminal` (Mac/Linux) or `PowerShell` (Windows) and SSH into the login node. You will be prompted to open a firewall verification link in your browser — this is normal and required to whitelist your IP address.
+
 <img alt="image" src="https://github.com/user-attachments/assets/e3e0084c-6ac2-4f4c-8af2-d0ac31de8a93" />
 
 
 ## Step 2: Request an interactive session
+
+The login node is a shared environment — it's not meant for heavy computation. We need to request a dedicated compute node to safely run our analyses. The command below asks SLURM (the job scheduler) to allocate resources for us:
 
 <img alt="image" src="https://github.com/user-attachments/assets/f3c32592-6e27-4e9f-b5c5-f1e9e7f6b606" />
 
@@ -23,3 +27,9 @@
 - **`bash`** — start a bash shell as the interactive session
 
 - **`-l`** — login shell, meaning it loads your full environment (`.bash_profile`, conda, modules, etc.) just like a normal login would
+
+Once SLURM grants your request, you will be automatically moved from the login node to your assigned compute node. You can verify this by checking that your prompt changes (e.g. from `tier2-p-login-2` to something like `r25i13n03`).
+
+## Step 3: Copy the data to your folder
+
+Now that we have a compute node, we need to get the course data into your personal scratch space before we can start the analysis.
