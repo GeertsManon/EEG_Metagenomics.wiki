@@ -80,7 +80,7 @@ http://localhost:8080
 >
 > ❓ **Question 3:** What is the estimated number of genomes per domain in this dataset? 
 
-**Step 5:** Keep your Terminal/PowerShell running on your **_local machine_** open! On the **_cluster_**, type `CTRL+C` to be able to continue the exercise. 
+**Step 5:** Keep your Terminal/PowerShell running on your **_local machine_**! On the **_cluster_**, type `CTRL+C` to be able to continue the exercise. 
 
 # Creating the Profile Database
 
