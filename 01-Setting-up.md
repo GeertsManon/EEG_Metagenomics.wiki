@@ -1,6 +1,10 @@
 ## Step 1: Connect to the supercomputer
 
-Before we can do anything, we need to connect to the KU Leuven HPC cluster. Open your `Terminal` (Mac/Linux) or `PowerShell` (Windows) and SSH into the login node. You will be prompted to open a firewall verification link in your browser — this is normal and required to whitelist your IP address.
+<img width="700" height="600" alt="image" src="https://github.com/user-attachments/assets/ddf286b4-ef8a-4207-b587-3bbf28910fc9" />
+
+Since most of you likely have laptops not managed by KU Leuven, a new step was introduced in March to enable SSH login. Open [the firewall access](https://firewall.vscentrum.be/) and request a certificate. 
+
+Then, we can connect to the KU Leuven HPC cluster. Open your `Terminal` (Mac/Linux) or `PowerShell` (Windows) and SSH into the login node. You will be prompted to open a firewall verification link in your browser — this is normal and required to whitelist your IP address.
 
 Be sure to update XXXXX with your own HPC username: 
 ```
