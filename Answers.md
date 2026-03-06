@@ -2,7 +2,7 @@
 
 **Question 1:** Conda version: 25.11.1
 
-# 03 Setting up
+# 03 Explore input data
 
 **Question 1:** 60.11x
 
