@@ -26,7 +26,7 @@ It will open an interactive session based on different layers of information:
 - **`-p PROFILE/PROFILE.db`**: Your profile database (coverage information, sequence composition, clustering information)
 - **`-c contigs.db`**: Your contigs database (sequences, genes, annotations, taxonomy)
 
-Remember that you have a nested SSH tunnel active (assuming you didn't close your Terminal or PowerShell window on your local machine). To access Anvi'o's web page, simply copy the address (`http://localhost:8080`) into your local web browser:
+Remember that you have a nested SSH tunnel **_active_** (assuming you didn't close your Terminal or PowerShell window on your local machine). To access Anvi'o's web page, simply copy the address (`http://localhost:XXXXX`) into your local web browser:
 
 <img alt="image" src="https://github.com/user-attachments/assets/308e894b-c2ab-42ca-a3f9-d49fc8b0b1f3" />
 
