@@ -37,39 +37,38 @@ anvi-run-scg-taxonomy \
 
 So far, all our computations have been running on the VSC cluster — but the cluster doesn't have a screen (or a Graphical User Interface, GUI). To actually visualize the results (anvi'o opens an interactive web page), we need to bridge the gap between the remote compute node and your local browser. We do this with a **nested SSH tunnel**: a chain of connections that routes traffic from your laptop → login node → compute node, making it appear as if the anvi'o web server is running locally on your machine.
 
-**Step 1:** First, start the anvi'o visualization on the **_compute node_**:
+**Step 1:** First, start the anvi'o visualization on the **_compute node_**. Fill in the X's with your personal VSC username:
 
 ```bash
-anvi-display-contigs-stats contigs.db 
+anvi-display-contigs-stats contigs.db --port XXXXX
 ```
 
 This will output: 
 
-<img alt="image" src="https://github.com/user-attachments/assets/2c134299-ac35-4f00-a525-01576271d32e" />
+<img alt="image" src="https://github.com/user-attachments/assets/04f17733-48dc-41b4-b79b-1df1802aef47" />
 
 **Step 2:** Now open a new `Terminal` window (Mac/Linux) or `PowerShell` (Windows) on your **_local computer_** — do not close the terminal where anvi'o is running. We will use this new window to set up the SSH tunnel that connects **_your browser_** to the **_cluster_**.
 
-**Step 3:** Build the first part of the tunnel by running: 
+**Step 3:** Build the first part of the tunnel by running the following command, and fill in the X's with your personal VSC username: 
 ```bash
-ssh -L 8080:localhost:8080 vscXXXXX@login.hpc.kuleuven.be
+ssh -L XXXXX:localhost:XXXXX vscXXXXX@login.hpc.kuleuven.be
 ```
 
-Replace vscXXXXX with your personal VSC username (described in Step 2).
 You will be prompted to open a firewall verification link in your browser.
 
 **Step 4:** On the login node (in that same terminal, after authentication), run:
 ```bash
-ssh -L 8080:localhost:8080 rXXiXXnXX
+ssh -L XXXXX:localhost:XXXXX rXXiXXnXX
 ```
 
-Replace `rXXiXXnXX` with your compute node name (described in Step 2 — check your prompt, e.g. `vscXXXXX@r25i13n03`).
+Replace `rXXiXXnXX` with your compute node name (described in Step 2 — check your prompt, e.g. `vscXXXXX@r25i27n01`).
 
-<img alt="image" src="https://github.com/user-attachments/assets/07eba9f3-d099-48d3-9a09-d9e59d4fe175" />
+<img alt="image" src="https://github.com/user-attachments/assets/41a63ca5-a137-4bd1-afaf-5261cfd3f678" />
 
 You now have a tunnel: **local laptop → login node → compute node**. Whenever anvi'o starts a web server, you can open it in your local browser at:
 
 ```
-http://localhost:8080
+http://localhost:XXXXX
 ```
 
 > ❓ **Question 1:** Which archaeal SCG or ribosomal gene is most frequently found, and how many times across all contigs? And for bacteria?
