@@ -17,7 +17,7 @@ When contigs cluster together based on *both* sequence composition *and* coverag
 
 To start the manual binning interface, run:
 ```bash
-anvi-interactive -p PROFILE/PROFILE.db -c contigs.db
+anvi-interactive -p PROFILE/PROFILE.db -c contigs.db --port XXXXX
 ```
 
 **What this does:**
