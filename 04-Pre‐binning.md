@@ -1,3 +1,23 @@
+---
+
+
+⚠️ ⚠️ ⚠️ A quick reminder: an interactive session with 8 threads is required for this part. If you haven't requested one yet, please do so before proceeding. Here are the instructions for [requesting an interactive session](https://github.com/GeertsManon/EEG_Metagenomics/wiki/01-Setting-up#step-2-request-an-interactive-session).
+
+**How do you know?**
+
+If you see `tier2-p-login` after your personal VSC username, it means you are on the login node and still need to request an interactive session. 
+
+<img alt="image" src="https://github.com/user-attachments/assets/23d7e1f2-074e-4389-bc62-fd8d5271b0bb" />
+
+If you rather see `rXXiXXnXX` after your personal VSC username, then you are good to go: 
+
+<img alt="image" src="https://github.com/user-attachments/assets/8caef83c-5ae5-487a-98fb-1be0e0fddd4e" />
+
+
+
+---
+
+
 # Introduction
 
 Before we begin grouping contigs into bins, it's helpful to examine what is already in our assembly. Think of this as reconnaissance - we want to understand the types of organisms and genes we are working with before trying to reconstruct their genomes.
