@@ -17,10 +17,12 @@ To save time, everything has been done for you in terms of coding. All you need 
 ```bash
 cd $VSC_DATA/EEG_metagenomics/assignment
 
-anvi-interactive -p MERGED_PROFILE/PROFILE.db -c contigs.db
+anvi-interactive -p MERGED_PROFILE/PROFILE.db -c contigs.db --port XXXXX
 ```
 
-Then, open your web browser and navigate to the URL (`http://localhost:8080`) shown on your screen.
+Make sure to fill in the X's with your personal VSC username.
+
+Then, open your web browser and navigate to the URL (`http://localhost:XXXXX`) shown on your screen.
 
 <img alt="image" src="https://github.com/user-attachments/assets/ea922a34-9789-46fd-a0c3-567033388ee0" />
  
