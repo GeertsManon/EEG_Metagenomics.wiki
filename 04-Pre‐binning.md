@@ -11,9 +11,13 @@ If you see `tier2-p-login` after your personal VSC username, it means you are on
 
 If you rather see `rXXiXXnXX` after your personal VSC username, then you are good to go: 
 
-<img alt="image" src="https://github.com/user-attachments/assets/8caef83c-5ae5-487a-98fb-1be0e0fddd4e" />
+<img alt="image" src="https://github.com/user-attachments/assets/959b1daa-a10a-44d7-a7b5-df7757a9681c" />
 
+Also make sure you are in the correct folder: 
 
+```bash
+cd $VSC_DATA/EEG_metagenomics/exercises
+```
 
 ---
 
@@ -65,9 +69,9 @@ anvi-display-contigs-stats contigs.db --port XXXXX
 
 This will output: 
 
-<img alt="image" src="https://github.com/user-attachments/assets/04f17733-48dc-41b4-b79b-1df1802aef47" />
+<img alt="image" src="https://github.com/user-attachments/assets/5a44d500-0eea-4ffb-9e54-04d94e671fc7" />
 
-**Step 2:** Now open a new `Terminal` window (Mac/Linux) or `PowerShell` (Windows) on your **_local computer_** — do not close the terminal where anvi'o is running. We will use this new window to set up the SSH tunnel that connects **_your browser_** to the **_cluster_**.
+**Step 2:** Now open ⚠️ **a new** ⚠️ `Terminal` window (Mac/Linux) or `PowerShell` (Windows) on your **_local computer_** and ⚠️ **do not close the terminal where anvi'o is running** ⚠️. We will use this new window to set up the SSH tunnel that connects **_your browser_** to the **_cluster_**.
 
 **Step 3:** Build the first part of the tunnel by running the following command, and fill in the X's with your personal VSC username: 
 ```bash
