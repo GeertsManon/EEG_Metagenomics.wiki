@@ -1,6 +1,6 @@
 # 02 Installing Anvi'o for Metagenomics Analysis
 
-**Question 1:** Conda version: 25.11.1
+**Question 1:** Conda version: 25.11.1, but this can vary depending on when you installed Miniconda. 
 
 # 03 Explore input data
 
