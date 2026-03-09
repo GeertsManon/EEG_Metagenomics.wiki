@@ -15,7 +15,7 @@ When contigs cluster together based on *both* sequence composition *and* coverag
 
 # Launching the interactive interface
 
-To start the manual binning interface, run:
+To start the manual binning interface, run the following command and fill the X's with your personal VSC username:
 ```bash
 anvi-interactive -p PROFILE/PROFILE.db -c contigs.db --port XXXXX
 ```
