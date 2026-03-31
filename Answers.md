@@ -52,6 +52,10 @@
 
 # Assignment
 
+**Question 1:**
+
+<img alt="image" src="https://github.com/user-attachments/assets/62c14a3b-4da7-46a5-b378-fe0c52a31c51" />
+
 **Question 2:**
 
 | Bin Name | Taxonomy (full lineage) | Identified to | Completeness (%) | Contamination (%) | Genome Size (bp) | Average coverage of Ribosomal S6 gene in cave A | Average coverage of Ribosomal S6 gene in cave B | Average coverage of Ribosomal S6 gene in cave C |
