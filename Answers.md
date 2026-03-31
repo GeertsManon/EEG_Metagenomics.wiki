@@ -68,10 +68,26 @@
 
 **Question 3:** Not all five organisms are present in all three caves. Cave A hosts all five organisms, whereas caves B and C each contain only three organisms and have two absent organisms compared to cave A. Bin 1 (Methyloglobulus) is exclusive to cave A. 
 
-**Question 4:** Cave A shows the greatest diversity, hosting nine families according to the Ribosomal S6 family barplot. This is followed by Cave B, which has six families. Cave C shows the lowest diversity, with only 5 families. 
+**Question 4:** Cave A shows the greatest diversity, hosting nine families according to the Ribosomal S6 family barplot. This is followed by Cave B and Cave C, which both have six families.
 
-**Question 5:** I hypothesize that cave A is closer to the cave exit, with water from caves B and C flowing as separate upstream sources that merge at cave A. Caves B and C do not share overlapping diversity. Cave A holds the highest diversity, representing the combined diversity of both caves B and C, indicating it acts as a confluence point where the two separate water sources meet. The answer is thus: B → A and C → A.
+**Question 5:** I hypothesize that cave A is closer to the cave exit, with water from caves B and C flowing as separate upstream sources that merge at cave A. This is supported by **_both the high-quality genome data and the Ribosomal S6 family barplot_**. Among the five high-quality bins, Sediminibacterium (Bin 2) and UBA955 (Bin 5) are present in all three caves, while Methyloglobulus (Bin 1) is exclusive to cave A, CADEEN01 (Bin 3) is absent from cave C, and 2-12-FULL-35-15 (Bin 4) is absent from cave B. At the family level, the Ribosomal S6 data confirm this pattern: cave A contains all nine detected families, while caves B and C each contain six families, and the families unique to B (e.g. Burkholderiaceae_B) differ from those unique to C (e.g. 2-12-FULL-35-15), with _**no family exclusive to both B and C but absent from A**_. Cave A therefore holds the highest diversity, representing the **_combined diversity of caves B and C_**, indicating it acts as a confluence point where the two separate water sources meet. The answer is thus: <strong>B → A and C → A</strong>.</p>
 
-The opposite flow (A → B and A → C) does not match the data. If cave A were upstream, its diversity would have to split between B and C as the water diverges. However, diversity does not spontaneously partition in this way — all sites share the same type of environment (flowing water with similar conditions), so there is no mechanism that would cause different organisms to selectively flow into B versus C. What we actually observe is that B and C each carry a different subset of cave A's organisms, which is precisely what you would expect if B and C are independent upstream sources whose communities merge at A. A diverging river splitting diversity is biologically implausible; a converging river accumulating diversity is not.
+| Family | Cave A coverage | Cave B coverage | Cave C coverage
+| -- | -- | -- | --
+| 2-12-FULL-35-15 | 5.36 | 0 | 2.19
+| Burkholderiaceae_B (CADEEN01) | 9.55 | 7.60 | 0
+| Chitinophagaceae (Sediminibacterium) | 94.43 | 278.89 | 228.17
+| CSP1-5 | 2.61 | 0 | 0
+| Methylomonadaceae (Methyloglobulus) | 62.76 | 0 | 0
+| Methylomonadaceae (Methylovulum) | 7.11 | 0 | 0.70
+| Methylomonadaceae (Methylomonas koyamae_C) | 6.08 | 0 | 0
+| Methylomonadaceae (Methylomonas sp009925045) | 7.52 | 0 | 0
+| Methylophilaceae (Methylotenera) | 4.59 | 108.63 | 0
+| Rhodobacteraceae (Tabrizicola_A) | 6.02 | 227.37 | 319.28
+| UA16 (CAMCTV01) | 4.40 | 268.11 | 25.77
+| UBA955 | 8.96 | 134.31 | 13.44
+| Flavobacteriaceae (Flavobacterium terrigena) | 0 | 0 | 0
+
+The opposite flow (A → B and A → C) does not match the data. If cave A were upstream, its diversity would have to split between B and C as the water diverges. However, diversity does not spontaneously partition in this way — all sites share the same type of environment (flowing water), so there is no mechanism that would cause different organisms to selectively flow into B versus C. What we actually observe is that B and C each carry a different subset of cave A's organisms, which is precisely what you would expect if B and C are independent upstream sources whose communities merge at A. A diverging river splitting diversity is biologically implausible; a converging river accumulating diversity is not.
 
 A chain flow such as A → B → C or C → B → A is also incorrect. As can be seen on the map provided in the assignment (blue lines indicate water streams), caves B and C are not directly connected to each other. Any chain topology would require a direct hydrological link between B and C, which is not supported by the map. Their diversity overlap exists only through cave A, further confirming that B and C are independent upstream tributaries that converge at A.
