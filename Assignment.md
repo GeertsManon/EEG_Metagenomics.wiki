@@ -73,4 +73,4 @@ Considering the Ribosomal S6 family barplot, which includes medium- and low-qual
 
 ### Question 5
 
-Based on previous findings, hypothesize how the underground river flows through these caves. Sketch a simple flow diagram (A → B and A → C or C → B and C → A) and explain. Answer in no more than five sentences. 
+Based on previous findings, hypothesize how the underground river flows through these caves. Sketch a simple flow diagram (A → B and A → C or C → A and B → A) and explain. Answer in no more than five sentences. 
