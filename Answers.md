@@ -68,6 +68,9 @@
 
 **Question 3:** Not all five organisms are present in all three caves. Cave A hosts all five organisms, whereas caves B and C each contain only three organisms and have two absent organisms compared to cave A. Bin 1 (Methyloglobulus) is exclusive to cave A. 
 
+<img alt="image" src="https://github.com/user-attachments/assets/ddb15c13-2806-4557-9259-50e0824a3096" />
+
+
 **Question 4:** Cave A shows the greatest diversity, hosting nine families according to the Ribosomal S6 family barplot. This is followed by caves B and C, each with six families.
 
 **Question 5:** I hypothesize that cave A is nearer to the cave exit, with water from caves B and C flowing as separate upstream sources that converge at cave A. This is supported by both the high-quality genome data and the Ribosomal S6 data (family-level): all diversity resides in cave A, which hosts unique organisms not found in the other caves. In other words, no organism is present in caves B and/or C but absent from cave A. Additionally, the diversity in cave C differs from that in cave B, meaning each of those two caves has its own unique diversity. Cave A, therefore, holds the highest diversity, representing the combined diversity of caves B and C, indicating it acts as a confluence point where the two separate water sources meet. The answer is thus: <strong>B → A and C → A</strong>.</p>
